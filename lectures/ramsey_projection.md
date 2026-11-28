@@ -217,7 +217,7 @@ mystnb:
     caption: Per capita GDP growth, five-year moving averages
     name: fig-rp-growth
 ---
-fig, ax = plt.subplots(figsize=(10, 4.5))
+fig, ax = plt.subplots()
 for c in START:
     g = growth[c]
     ma = np.convolve(g, np.ones(5) / 5, mode="valid")
@@ -702,7 +702,7 @@ mystnb:
     caption: Saving policy in the detrended Ramsey model
     name: fig-rp-policy
 ---
-fig, ax = plt.subplots(figsize=(7, 5))
+fig, ax = plt.subplots()
 pol = m_demo.k[σ_demo]
 for s in (0, 3, 6):
     ax.plot(m_demo.k, pol[:, s], lw=2, label=rf"$\xi = {m_demo.ξ[s]:.3f}$")
@@ -824,13 +824,13 @@ For China that puts $F$ at $0.0285$, against the Ramsey model's $\bar m_2 = 0.02
 
 The persistence $\phi$ settles between $0.84$ and $0.87$, against fitted values of $0.52$, $0.91$, and $0.98$, because with $B = 0$ it has to describe the shape of the mean path alone.
 
-Slices of the binding function show how its components respond to $\theta$.
+Slices of the binding function for China show how its components respond to $\theta$, with the other components of $\theta$ held at Sargent and Yang's estimates.
 
 ```{code-cell} ipython3
 ---
 mystnb:
   figure:
-    caption: Slices of the binding function for China, with the other components of $\theta$ held at Sargent and Yang's estimates
+    caption: Binding function slices for China
     name: fig-rp-binding
 ---
 T = len(data["CHN"])
@@ -1283,11 +1283,13 @@ This is the lesson that {cite:t}`leamer1978specification` drew, and Sargent and 
 
 The projection localizes a discrepancy in one parameter, and only the prior and the likelihood together say how much of that parameter the data supply.
 
+The figure below compares growth rates in the data with those of the fitted descriptive model and of the Ramsey model at the indirect inference estimates.
+
 ```{code-cell} ipython3
 ---
 mystnb:
   figure:
-    caption: Growth rates in the data, in the fitted descriptive model, and in the Ramsey model at the indirect inference estimates
+    caption: Growth rates in data and models
     name: fig-rp-fit
 ---
 fig, axes = plt.subplots(1, 3, figsize=(14, 4))
@@ -1465,7 +1467,7 @@ All of Singapore's statistic sits in the rest as well, and all of it is small.
 ---
 mystnb:
   figure:
-    caption: Simulated null distribution of $LR_T$ and the value observed in the data
+    caption: Simulated null distribution of $LR_T$
     name: fig-rp-test
 ---
 fig, axes = plt.subplots(1, 3, figsize=(14, 4))
