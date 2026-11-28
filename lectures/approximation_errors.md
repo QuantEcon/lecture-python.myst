@@ -1398,7 +1398,7 @@ In the first example of {cite:t}`Sims1993`, a misspecified seasonal model of una
 
 {doc}`phillips_misspecified` describes an equilibrium in which agents' beliefs are the m-projection, in the sense of {eq}`ae_hs_criterion`, of the process that those beliefs generate; {cite:t}`EspondaPouzo2016` call an equilibrium of this kind a Berk–Nash equilibrium.
 
-{doc}`specification_tests` describes tests that compare two projections.
+{doc}`specification_tests` describes tests that compare two projections, and {doc}`divergence_measures` studies the divergences that those projections minimize.
 
 Filtering, deleting frequency bands, removing seasonal means, and sampling are garblings, and the data processing inequality orders the divergences that they leave; it does not order the estimates.
 

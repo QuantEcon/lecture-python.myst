@@ -543,7 +543,9 @@ In Hausman and McFadden's three-choice example, the likelihood ratio, Lagrange m
 
 In our example, with $T = 400$ quarterly observations, a nonseasonal AR(1) with coefficient $0.9$, and seasonal bands of width $\pi/8$, the test that compares the estimators from all frequencies and from the frequencies outside the seasonal bands rejects in most samples when the seasonal component has at least 1 percent of the variance of the nonseasonal component.
 
-{doc}`turbulence_inference` compares the projections of a calibrated search model and of data onto an auxiliary statistical model, and {doc}`gallant_tauchen` describes this comparison as indirect inference.
+{doc}`turbulence_inference` compares the projections of a calibrated search model and of data onto an auxiliary statistical model, {doc}`ramsey_projection` makes the same comparison for a stochastic growth model and tests it by simulating the null distribution, and {doc}`gallant_tauchen` describes the comparison as indirect inference.
+
+The distances that govern power here are divergences between distributions, which {doc}`divergence_measures` studies on their own terms.
 
 ## Exercises
 
