@@ -452,7 +452,9 @@ The **m-projection** of $P$ onto $\mathcal{Q}$ minimizes $D(P \| Q_\psi)$ over $
 
 $\mathcal{Q}$ is a curved five-parameter sub-family of the $T(T+3)/2$-parameter Gaussian family, so five parameters cannot match $T + T(T+1)/2$ moments, and the theorem's characterization does not apply.
 
-A first-order condition replaces it. At an interior projection the residuals $\mu_P - m(\psi)$ and $S_P + (\mu_P - m)(\mu_P - m)^\top - \Sigma(\psi)$ satisfy, for each of the five parameters,
+A first-order condition replaces it.
+
+At an interior projection the residuals $\mu_P - m(\psi)$ and $S_P + (\mu_P - m)(\mu_P - m)^\top - \Sigma(\psi)$ satisfy, for each of the five parameters,
 
 $$
 \tfrac{1}{2}\operatorname{tr}\bigl(\Sigma^{-1}(A - \Sigma)\Sigma^{-1}\partial_k \Sigma\bigr)
@@ -460,7 +462,7 @@ $$
 \qquad A = S_P + (\mu_P - m)(\mu_P - m)^\top .
 $$
 
-The two terms vanish separately only for parameters that move $m$ alone, $\nu$ and $x_0$, or $\Sigma$ alone, $F$.
+The two terms vanish separately only for parameters that move $m$ alone, $\nu$ and $x_0$, or $\Sigma$ alone, $B$ and $F$.
 
 The projections computed below are not interior: they sit at $B = 0$, where the condition in the $B$ direction becomes an inequality.
 
@@ -1015,7 +1017,7 @@ The first-stage specification therefore sets the size of the discrepancy and the
 (rp_residual)=
 ## The residual divergence
 
-The projection sets $B = 0$ throughout the region of the parameter space that our estimates visit, and {ref}`rp_residual` reports the three exceptions that a wider scan turns up.
+The projection sets $B = 0$ throughout the region of the parameter space that our estimates visit, and the end of this section reports the three exceptions that a wider scan turns up.
 
 The two models disagree about the autocorrelation of growth.
 
@@ -1121,13 +1123,11 @@ def cross_entropy_gradient(ψ, μ_P, S_P, h=1e-6):
 μ_P, S_P = structural_moments(θ_kl["CHN"], len(data["CHN"]))
 b_chn, _ = project(μ_P, S_P)
 grad = cross_entropy_gradient(b_chn, μ_P, S_P)
-floor = np.finfo(float).eps * abs(cross_entropy(b_chn, μ_P, S_P)) / 1e-6
 for name, g in grad.items():
     print(f"  ∂C/∂{name:<3} = {g: .3e}")
-print(f"\n  noise floor of the difference quotient: {floor:.1e}")
 ```
 
-The four free derivatives are smaller than the derivative in $B$ by eight orders of magnitude, and what remains of them is the rounding and truncation error of the difference quotient rather than curvature.
+The four free derivatives are smaller than the derivative in $B$ by eight orders of magnitude, and what remains of them reflects the tolerance at which the search over $\phi$ and $b$ stops.
 
 That is the Karush-Kuhn-Tucker condition for a minimum at a boundary: raising $B$ raises the cross entropy.
 
@@ -1247,7 +1247,7 @@ for c, dy in data.items():
 
 Each row reports the profile log likelihood relative to its maximum over the grid.
 
-China's likelihood peaks near its posterior median and pays about five log points at $B = 0$.
+China's likelihood peaks near its posterior median and pays about five and a half log points at $B = 0$.
 
 Singapore's and South Korea's likelihoods peak at $B = 0$ and pay two or three log points at their posterior medians.
 
@@ -1486,7 +1486,7 @@ plt.show()
 
 We hold $\hat\theta$ fixed across the artificial samples instead of re-estimating it on each one.
 
-Re-estimating would raise $\ell_T(b(\theta))$ on every artificial sample and so lower the simulated statistic, and the observed statistic already enjoys a $\hat\theta$ fitted to its own data.
+Re-estimating would typically raise $\ell_T(b(\theta))$ on every artificial sample and so lower the simulated statistic, and the observed statistic already enjoys a $\hat\theta$ fitted to its own data.
 
 Both effects raise the critical value relative to the observed statistic, so the test errs toward not rejecting.
 
@@ -1522,7 +1522,7 @@ Across every parameter vector that we tried, the Ramsey model with i.i.d. produc
 
 A likelihood ratio test rejects the model for China and South Korea at the five percent level and does not reject it for Singapore.
 
-They agree about China and part company over South Korea, for the reason that {ref}`rp_test` sets out.
+The test and the divergence agree about China and part company over South Korea, for the reason that {ref}`rp_test` sets out.
 
 {ref}`rp_ex3` makes the productivity shock persistent and finds that persistence moves the autocorrelation to $+0.30$ at $\rho = 0.99$, still short of China's $+0.57$.
 
