@@ -84,6 +84,8 @@ Turmuhambetova's applications reports her permanent income and portfolio results
 
 Attention and robustness compares her decision maker with the robust decision maker of {doc}`lq_robust_smoothing` and {doc}`robust_permanent_income`.
 
+{doc}`inattentive_permanent_income` carries the apparatus into the permanent income model of {doc}`lq_permanent_income`, where the rank bound {eq}`ri_Q_rank` leaves the consumer one number to buy and a closed-form price at which he stops buying it.
+
 ### Information as a priced good
 
 {doc}`information_projections` shows that mutual information is the KL divergence of a joint distribution from the product of its marginals, and so is the value of an m-projection.
@@ -429,6 +431,20 @@ Q = \beta^2 A' P B (H + \beta B' P B)^{-1} B' P A = \beta A' P B F ,
 ```
 
 so $Q \succeq 0$ without further assumption.
+
+Substituting $A' P B = \beta^{-1} F'(H + \beta B' P B)$ into {eq}`ri_Q` writes it a third way,
+
+```{math}
+:label: ri_Q_rank
+
+Q = F' (H + \beta B' P B) F ,
+```
+
+which bounds the rank of $Q$ by the number of controls, because $H + \beta B'PB$ is positive definite and carries the dimension of $u_t$.
+
+A decision maker with $m$ controls therefore buys information about at most $m$ linear combinations of the state, however large $n$ is, and those combinations are the rows of his own decision rule.
+
+{doc}`inattentive_permanent_income` works out the case $m = 1$, where the single combination he buys is his own wealth.
 
 $Q$ vanishes when $B = 0$.
 

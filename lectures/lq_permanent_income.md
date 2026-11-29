@@ -56,6 +56,8 @@ The two sequels build directly on the tools developed here.
 - {doc}`lq_robust_smoothing` studies a consumer who distrusts his model of income and engages in precautionary savings.
 - {doc}`lq_robust_bewley` combines the two, building a Bewley economy whose consumers differ in how much they distrust their income model.
 
+{doc}`inattentive_permanent_income` takes up the Kalman gain $K$ of the Muth example below and lets the consumer buy it, paying a price per nat of information to sharpen the split between permanent and transitory income that he reads off his own endowment.
+
 Let's begin with some imports.
 
 ```{code-cell} ipython3
@@ -419,6 +421,10 @@ y_{t+1} - y_t = a_{t+1} - (1-K)\,a_t
 $$ (eq:incomemaar)
 
 By contrast, the first difference of consumption is IID by {eq}`eq:consexample2`.
+
+The modeler hands this consumer his gain $K$.
+
+{doc}`inattentive_permanent_income` instead charges him a price $\theta$ per nat of information, has him choose how precisely to resolve the split, and derives a price $\theta^*$ above which he settles for exactly the Muth gain {eq}`eq:kalmangain`.
 
 ### Implementation
 
