@@ -1057,7 +1057,11 @@ Under a quadratic $U$ and Gaussian shocks, {eq}`ri_decomposition` separates the 
 
 Her separation theorem permits that, because it requires linear state evolution and Gaussian conditional distributions and not a quadratic return.
 
-She also charges a convex cost rather than the linear price $\theta$ of this lecture: her Definition 2.3 penalizes an unspecified function of the information rate, her Section 8 charges a multiple of its square, and her Section 9 charges $\kappa^\nu / \nu$ with $\nu > 1$.
+She also charges a convex cost rather than the linear price $\theta$ of this lecture.
+
+Her Definition 2.3 penalizes an unspecified function of the information rate $\kappa_t$, her Section 8 charges $\kappa_t^2 / \vartheta$, and her Section 9 charges a power of $\kappa_t$ with exponent above one.
+
+We write $\vartheta$ for her cost scale, which runs the opposite way to the price $\theta$: her $\vartheta = 0$ makes information infinitely expensive.
 
 A strictly convex cost gives her interior first-order conditions, where a linear price would send the rate to a corner.
 
@@ -1065,9 +1069,9 @@ In her permanent income model of Section 8 the decision maker does not observe h
 
 Buying precision raises the volatility of his own wealth estimate, which carries the diffusion coefficient $\sqrt{2 \kappa_t \gamma_t}$ in her filtered equation.
 
-Expanding around an infinite cost of information, she reports in her Section 8.1 that he buys nothing below a threshold wealth $W_1$ and a positive amount above it, and that his purchases rise with wealth on an interval $(W_1, W_2)$ and fall with wealth above $W_2$.
+Expanding around $\vartheta = 0$, she reports in her Section 8.1 that he buys nothing below a threshold wealth $W_1$ and a positive amount above it, and that his purchases rise with wealth on an interval $(W_1, W_2)$ and fall with wealth above $W_2$.
 
-Her first-order condition sets $\kappa^* = \theta \gamma (\tfrac{1}{2} V_{\hat W \hat W} - V_\gamma)$, and her value function $V = f(\gamma, t) \hat W^\lambda / \lambda$ makes $V_{\hat W \hat W}$ diverge as $\hat W$ falls to zero.
+Her first-order condition sets $\kappa^* = \vartheta \gamma (\tfrac{1}{2} V_{\hat W \hat W} - V_\gamma)$, and her value function $V = f(\gamma, t) \hat W^\lambda / \lambda$ makes $V_{\hat W \hat W}$ diverge as $\hat W$ falls to zero.
 
 A decision maker who estimates his wealth to be low is therefore the one least willing to pay for a more volatile estimate of it, and he buys nothing.
 
@@ -1079,7 +1083,7 @@ In her fixed-capacity model of Section 8.2 the decision maker receives the same 
 
 In her portfolio model of Section 9 the decision maker does not observe the drift $\mu_t$ of the risky return and pays for the channel out of wealth.
 
-Expanding again around an infinite cost, she finds that wealthier investors buy more capacity when relative risk aversion exceeds one.
+Expanding again around $\vartheta = 0$, she finds that wealthier investors buy more capacity when relative risk aversion exceeds one.
 
 Her maintained restriction on the cost exponent, $\nu < 1 - 1/\lambda$ together with $\nu > 1$, confines her to that case, so her statement of the opposite sign for risk aversion below one lies outside the parameters she maintains.
 
@@ -1102,7 +1106,7 @@ Both problems recover a benchmark as $\theta \to \infty$, and the benchmarks dif
 
 As $\theta \to \infty$ the robust decision maker trusts his model and behaves as in {doc}`lqcontrol`, and {doc}`robust_permanent_income` parameterizes the same concern by $\sigma$ and reserves $\theta$ for another object.
 
-As $\theta \to \infty$ the inattentive decision maker buys nothing and acts on his prior, and {cite:t}`Turmuhambetova2005` expands around that case, writing her cost scale as $\vartheta = 1/\theta$ and setting $\vartheta = 0$.
+As $\theta \to \infty$ the inattentive decision maker buys nothing and acts on his prior, and it is the case $\vartheta = 0$ around which {cite:t}`Turmuhambetova2005` expands.
 
 Both problems also admit a constraint formulation whose multiplier is $\theta$, and {ref}`ri_ex_capacity` works out the constraint formulation for attention.
 
