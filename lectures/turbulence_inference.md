@@ -59,6 +59,8 @@ The lecture proceeds as follows.
 
 The lecture builds on {doc}`information_projections`, {doc}`gallant_tauchen`, and {doc}`specification_tests`.
 
+{doc}`divergence_measures` studies the Kullback–Leibler divergence that the projections below minimize, and measures how far apart two distributions have to be before a sample can tell them apart.
+
 {doc}`mccall_model` and {doc}`mccall_model_with_separation` describe simpler search models.
 
 We use the following imports.

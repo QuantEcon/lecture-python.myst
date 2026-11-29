@@ -359,6 +359,8 @@ Indirect inference names the class of estimators that compare observed and simul
 
 {doc}`turbulence_inference` computes a binding function for a calibrated search model, with a Gaussian random-effects model of earnings as the auxiliary model.
 
+{doc}`ramsey_projection` computes one for a stochastic growth model, with an additive-functional model of growth rates as the auxiliary model, and tests the structural model against the data.
+
 Their estimator is
 
 $$

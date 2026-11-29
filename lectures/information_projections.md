@@ -1566,7 +1566,7 @@ The worst-case models of robust control, the biproportional tables of RAS, and t
 
 The regularized transport plans form an exponential family whose multipliers $\alpha$ and $\beta$, $\varepsilon$ times its natural parameters, converge up to a common constant to the shadow prices of the linear program; each plan charges for the information that destinations carry about origins.
 
-{doc}`approximation_errors` applies m-projections to misspecified time series models and to seasonal adjustment, {doc}`specification_tests` describes specification tests as comparisons of m-projections, and {doc}`turbulence_inference` uses them to interpret a check of a calibrated search model against evidence on earnings instability.
+{doc}`approximation_errors` applies m-projections to misspecified time series models and to seasonal adjustment, {doc}`specification_tests` describes specification tests as comparisons of m-projections, {doc}`turbulence_inference` uses them to interpret a check of a calibrated search model against evidence on earnings instability, and {doc}`ramsey_projection` projects a stochastic growth model onto a descriptive model of growth rates.
 
 Other applications include the EM algorithm, which {cite:t}`CsiszarTusnady1984` interpret as alternating projections, and the hierarchical decomposition of interactions among many random variables of {cite:t}`Amari2001`, which {ref}`ip_ex_interactions` takes up.
 

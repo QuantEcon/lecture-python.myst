@@ -48,6 +48,8 @@ Among the things that we'll learn are
 * How during World War II the United States Navy devised a decision rule for doing quality control on lots of ammunition, a topic that sets the stage for {doc}`this lecture <wald_friedman>`
 * A peculiar property of likelihood ratio processes
 
+The Kullback-Leibler divergence that appears here measures distances between probability distributions, and {doc}`information_projections` uses those distances to define projections of one model onto another, a construction that {doc}`turbulence_inference` and {doc}`ramsey_projection` apply to structural economic models.
+
 
 
 Let's start by importing some Python tools.
