@@ -96,11 +96,21 @@ The decision maker therefore buys divergence and must decide which directions of
 
 There the decision maker chooses a joint distribution of origins and destinations.
 
+{doc}`ramsey_projection` computes an m-projection of the same kind for an econometric problem, projecting the distribution that a stochastic growth model implies for growth rates onto a five-parameter family of Gaussian distributions.
+
+That projection sits at a boundary of the family, where the first-order condition in one parameter becomes an inequality, as {eq}`ri_general` does in the directions that the decision maker here leaves unmeasured.
+
 ### Related lectures
 
 This lecture uses the filtering recursions of {doc}`kalman` and {doc}`kalman_2` and the quadratic loss functions of {doc}`lqcontrol`.
 
 {doc}`divergence_measures` describes the KL divergence that measures the price.
+
+{doc}`gallant_tauchen` asks which features of a data set an econometrician should match when he cannot write down a likelihood.
+
+His moment conditions are the negative gradient of a KL divergence, and he weights them by the inverse of their own covariance, where the decision maker here weights $Q$ by the prior covariance $\Sigma$ before he ranks directions.
+
+The two weightings answer different problems and share no theorem, but both measure a sensitivity in units that the statistical problem supplies rather than in the model's own coordinates.
 
 {doc}`blackwell_kihlstrom` orders statistical experiments and shows that the expected fall in the entropy of a Bayesian's posterior equals the mutual information between signal and state.
 
@@ -766,7 +776,7 @@ rows = [water_fill(σ2, q, t) for t in θ_f]
 nats_tot = np.array([r[1].sum() for r in rows])
 loss_tot = np.array([(q * r[0]).sum() for r in rows])
 
-fig, ax = plt.subplots(figsize=(6, 4.5))
+fig, ax = plt.subplots()
 ax.plot(nats_tot, loss_tot, lw=2)
 for t in (0.2, 1.0, 4.0):
     post_t, r_t = water_fill(σ2, q, t)
@@ -1130,6 +1140,8 @@ Two limitations bound these results.
 
 Gaussian channels are a restriction whose cost nobody has measured, because the channel that would be optimal among all channels depends on the shape of $U$.
 
+{doc}`ramsey_projection` shows how to put a number on a restriction of this kind: it reports the divergence that no parameter value of its structural model removes, and attributes $94$ percent of what remains for China to a single restriction at the boundary of the descriptive family.
+
 The quadratic loss function that makes the problem computable also makes attention independent of the realized state, and her wealth-dependent attention requires a return function that is not quadratic.
 
 {cite:t}`MatejkaMcKay2015` solve a discrete-choice problem under the same information price and obtain the multinomial logit, whose exponential form {doc}`exponential_families` derives.
@@ -1485,6 +1497,8 @@ The pair $(\hat z_t, \hat\Sigma_t)$ is sufficient, and {eq}`ri_filter_post` and 
 The cost falls on an econometrician rather than on the decision maker.
 
 An econometrician who regresses the readings on their own lags without knowing $\mathcal{K}$ must either truncate the lag length, accepting a bias that decays with $\|\mathcal{A} - \mathcal{K}\mathcal{G}\|$, or estimate the state space system and recover $\mathcal{K}$ from it, which is the route {doc}`kalman_filter_var` takes.
+
+An econometrician who cannot write down the likelihood of the readings at all has the route of {doc}`gallant_tauchen`: fit a descriptive model to the readings once, then choose the decision maker's parameters to drive that model's score, averaged over data simulated from the attention problem, to zero.
 
 ```{solution-end}
 ```
