@@ -40,13 +40,13 @@ A decision maker who cannot measure everything measures precisely the directions
 
 This lecture poses her problem, solves it, and reports its two answers.
 
-The first answer tells the decision maker **how precisely** to measure the hidden state.
+The first answer tells the decision maker *how precisely* to measure the hidden state.
 
 He drives the conditional variance of each payoff-relevant direction down to a level proportional to the price of information and inversely proportional to the loss that a unit of conditional variance in that direction inflicts through his action.
 
 He measures a direction not at all when its prior variance already lies below that level.
 
-The second answer tells him **what** to measure.
+The second answer tells him *what* to measure.
 
 He whitens the state by its prior covariance $\Sigma$ and measures the eigenvectors of $\Sigma^{1/2} Q \Sigma^{1/2}$, where $Q$ measures the loss that a unit of conditional variance inflicts through his action.
 
@@ -231,12 +231,12 @@ Write $\Sigma_t = \operatorname{Var}(z_t \mid \mathcal{F}_{t-1})$ for the covari
 
 Bayes's rule for jointly normal vectors adds the precision that each conditionally independent signal contributes to the precision of the prior.
 
-Writing $K_t = G_t' G_t$ for the precision that the endogenous signal contributes,
+Writing $K_t = G_t^\top G_t$ for the precision that the endogenous signal contributes,
 
 ```{math}
 :label: ri_filter_post
 
-\hat\Sigma_t^{-1} = \Sigma_t^{-1} + D' \Sigma_{ss}^{-1} D + K_t ,
+\hat\Sigma_t^{-1} = \Sigma_t^{-1} + D^\top \Sigma_{ss}^{-1} D + K_t ,
 ```
 
 and the state recursion {eq}`ri_state` carries the covariance forward,
@@ -244,7 +244,7 @@ and the state recursion {eq}`ri_state` carries the covariance forward,
 ```{math}
 :label: ri_filter_pred
 
-\Sigma_{t+1} = A \hat\Sigma_t A' + C C' .
+\Sigma_{t+1} = A \hat\Sigma_t A^\top + C C^\top .
 ```
 
 Equations {eq}`ri_filter_post` and {eq}`ri_filter_pred` are the Kalman recursions of {doc}`kalman`, with $K_t$ chosen rather than given.
@@ -253,7 +253,7 @@ Equations {eq}`ri_filter_post` and {eq}`ri_filter_pred` are the Kalman recursion
 
 We set $D = 0$ in what follows, so that the endogenous signal is the decision maker's only source of information.
 
-The decision maker's choice enters only through $K_t$, and $K_t = G_t' G_t$ is positive semidefinite of rank at most $m$.
+The decision maker's choice enters only through $K_t$, and $K_t = G_t^\top G_t$ is positive semidefinite of rank at most $m$.
 
 Letting him choose the number of rows $m$ of $G_t$ makes the attainable posteriors exactly the $\hat\Sigma_t$ that satisfy $0 \prec \hat\Sigma_t \preceq \Sigma_t$.
 
@@ -330,7 +330,7 @@ The two problems coincide under
 ```{math}
 :label: ri_equivalence
 
-\Sigma_{yy}^{-1} = G_t' G_t = K_t .
+\Sigma_{yy}^{-1} = G_t^\top G_t = K_t .
 ```
 
 A decision maker who buys capacity and a decision maker who buys accurate instruments solve the same problem.
@@ -344,7 +344,7 @@ A singular $K_t$ of rank $r < n$ corresponds to a measurement error with infinit
 
 Separation lets us study the attention plan without carrying the action $u_t$ along, once we know what imprecision costs.
 
-Let the return be quadratic, $U(u_t, z_t) = -(z_t' R z_t + u_t' H u_t)$ with $R \succeq 0$ and $H \succ 0$, and let the action move the state,
+Let the return be quadratic, $U(u_t, z_t) = -(z_t^\top R z_t + u_t^\top H u_t)$ with $R \succeq 0$ and $H \succ 0$, and let the action move the state,
 
 ```{math}
 :label: ri_lq_state
@@ -359,19 +359,19 @@ Let $P$ solve the Riccati equation of {doc}`lqcontrol`,
 ```{math}
 :label: ri_riccati
 
-P = R + \beta A' P A - \beta^2 A' P B (H + \beta B' P B)^{-1} B' P A ,
+P = R + \beta A^\top P A - \beta^2 A^\top P B (H + \beta B^\top P B)^{-1} B^\top P A ,
 ```
 
-and let $F = \beta (H + \beta B' P B)^{-1} B' P A$ be the feedback matrix that $P$ delivers.
+and let $F = \beta (H + \beta B^\top P B)^{-1} B^\top P A$ be the feedback matrix that $P$ delivers.
 
-Maximizing $U$ is minimizing the loss $z_t' R z_t + u_t' H u_t$, and we work with the loss from here on.
+Maximizing $U$ is minimizing the loss $z_t^\top R z_t + u_t^\top H u_t$, and we work with the loss from here on.
 
 A decision maker who observes $z_t$ sets $u_t = -F z_t$ and bears the expected loss
 
 ```{math}
 :label: ri_full_info
 
-L_{\text{full}} = \bar z_0' P \bar z_0 + \operatorname{tr}(P \Sigma_0) + \frac{\beta}{1 - \beta} \operatorname{tr}(P C C') ,
+L_{\text{full}} = \bar z_0^\top P \bar z_0 + \operatorname{tr}(P \Sigma_0) + \frac{\beta}{1 - \beta} \operatorname{tr}(P C C^\top) ,
 ```
 
 where the expectation runs over the date-zero prior $z_0 \sim \mathcal{N}(\bar z_0, \Sigma_0)$, and where {doc}`lqcontrol` derives the last term as the price of the shocks $C w_{t+1}$.
@@ -383,7 +383,7 @@ A decision maker who observes only his own signals sets $u_t = -F \hat z_t$ and 
 
 L_{\text{full}} + \sum_{t \geq 0} \beta^t \operatorname{tr}(Q \hat\Sigma_t) ,
 \qquad
-Q = R + \beta A' P A - P .
+Q = R + \beta A^\top P A - P .
 ```
 
 Separation, not certainty equivalence, licenses $u_t = -F \hat z_t$.
@@ -392,13 +392,13 @@ Separation, not certainty equivalence, licenses $u_t = -F \hat z_t$.
 
 The term $L_{\text{full}}$ does not involve the attention plan, so $\operatorname{tr}(Q \hat\Sigma_t)$ is the entire price of imprecision.
 
-The sum converges when $\beta \rho(A)^2 < 1$, which a decision maker who buys little precision needs, because $\Sigma_t$ then grows like $A^t \Sigma_0 (A')^t$.
+The sum converges when $\beta \rho(A)^2 < 1$, which a decision maker who buys little precision needs, because $\Sigma_t$ then grows like $A^t \Sigma_0 (A^\top)^t$.
 
 Four steps deliver {eq}`ri_decomposition`.
 
 First, write $e_t = z_t - \hat z_t$ for the filtering error.
 
-Because $\hat z_t$ is a conditional expectation, $e_t$ is orthogonal to every function of $\mathcal{F}_t$ and in particular to $\hat z_t$, so $E[z_t' R z_t] = E[\hat z_t' R \hat z_t] + \operatorname{tr}(R \hat\Sigma_t)$.
+Because $\hat z_t$ is a conditional expectation, $e_t$ is orthogonal to every function of $\mathcal{F}_t$ and in particular to $\hat z_t$, so $E[z_t^\top R z_t] = E[\hat z_t^\top R \hat z_t] + \operatorname{tr}(R \hat\Sigma_t)$.
 
 The same orthogonality splits the loss at every date into a part that the decision maker's own estimate carries and a part that his error carries.
 
@@ -411,7 +411,7 @@ The same identity at date zero gives $\hat z_0$ the mean $\bar z_0$ and the vari
 Third, the problem in $\hat z$ carries the same $A$, $B$, $R$, and $H$ as the full-information problem, so $F$ solves it too and its value is
 
 $$
-\bar z_0' P \bar z_0 + \operatorname{tr}\bigl(P (\Sigma_0 - \hat\Sigma_0)\bigr)
+\bar z_0^\top P \bar z_0 + \operatorname{tr}\bigl(P (\Sigma_0 - \hat\Sigma_0)\bigr)
 + \sum_{t \geq 0} \beta^{t+1} \operatorname{tr}\bigl(P (\Sigma_{t+1} - \hat\Sigma_{t+1})\bigr) .
 $$
 
@@ -419,29 +419,29 @@ Fourth, add $\sum_t \beta^t \operatorname{tr}(R \hat\Sigma_t)$ from the first st
 
 The terms in $P$ telescope: $-\operatorname{tr}(P \hat\Sigma_0) - \sum_{t \geq 0} \beta^{t+1} \operatorname{tr}(P \hat\Sigma_{t+1})$ collects into $-\sum_{t \geq 0} \beta^t \operatorname{tr}(P \hat\Sigma_t)$.
 
-Substituting $\Sigma_{t+1} = A \hat\Sigma_t A' + C C'$ turns $\sum_{t \geq 0}\beta^{t+1}\operatorname{tr}(P\Sigma_{t+1})$ into $\sum_{t \geq 0}\beta^{t+1}\operatorname{tr}(A'PA\,\hat\Sigma_t)$ plus the geometric sum $\tfrac{\beta}{1-\beta}\operatorname{tr}(PCC')$.
+Substituting $\Sigma_{t+1} = A \hat\Sigma_t A^\top + C C^\top$ turns $\sum_{t \geq 0}\beta^{t+1}\operatorname{tr}(P\Sigma_{t+1})$ into $\sum_{t \geq 0}\beta^{t+1}\operatorname{tr}(A^\topPA\,\hat\Sigma_t)$ plus the geometric sum $\tfrac{\beta}{1-\beta}\operatorname{tr}(PCC^\top)$.
 
-The coefficient on $\hat\Sigma_t$ is then $R - P + \beta A' P A$, which is $Q$.
+The coefficient on $\hat\Sigma_t$ is then $R - P + \beta A^\top P A$, which is $Q$.
 
 The Riccati equation {eq}`ri_riccati` writes that coefficient two more ways,
 
 ```{math}
 :label: ri_Q
 
-Q = \beta^2 A' P B (H + \beta B' P B)^{-1} B' P A = \beta A' P B F ,
+Q = \beta^2 A^\top P B (H + \beta B^\top P B)^{-1} B^\top P A = \beta A^\top P B F ,
 ```
 
 so $Q \succeq 0$ without further assumption.
 
-Substituting $A' P B = \beta^{-1} F'(H + \beta B' P B)$ into {eq}`ri_Q` writes it a third way,
+Substituting $A^\top P B = \beta^{-1} F^\top(H + \beta B^\top P B)$ into {eq}`ri_Q` writes it a third way,
 
 ```{math}
 :label: ri_Q_rank
 
-Q = F' (H + \beta B' P B) F ,
+Q = F^\top (H + \beta B^\top P B) F ,
 ```
 
-which bounds the rank of $Q$ by the number of controls, because $H + \beta B'PB$ is positive definite and carries the dimension of $u_t$.
+which bounds the rank of $Q$ by the number of controls, because $H + \beta B^\topPB$ is positive definite and carries the dimension of $u_t$.
 
 A decision maker with $m$ controls therefore buys information about at most $m$ linear combinations of the state, however large $n$ is, and those combinations are the rows of his own decision rule.
 
@@ -619,7 +619,7 @@ Direction 3 has a larger weight than direction 0 and receives none, because its 
 ---
 mystnb:
   figure:
-    caption: Nats spent and conditional variances against the price of information
+    caption: Attention and the price of information
     name: fig-ri-waterfill
 ---
 θ_grid = np.linspace(0.02, 6.0, 400)
@@ -652,7 +652,7 @@ Let $\Sigma^{1/2}$ be the symmetric square root of $\Sigma$ and let
 ```{math}
 :label: ri_whitened
 
-\tilde Q = \Sigma^{1/2} Q \Sigma^{1/2} = U \Lambda U' , \qquad \Lambda = \operatorname{diag}(\lambda_1, \ldots, \lambda_n) ,
+\tilde Q = \Sigma^{1/2} Q \Sigma^{1/2} = U \Lambda U^\top , \qquad \Lambda = \operatorname{diag}(\lambda_1, \ldots, \lambda_n) ,
 ```
 
 be its eigendecomposition.
@@ -674,7 +674,7 @@ The constraint $\Pi \preceq I$ binds in the directions where $\tfrac{\theta}{2\l
 ```{math}
 :label: ri_general
 
-\Pi^* = U \operatorname{diag}\bigl( \min(1, \theta / 2\lambda_i) \bigr) U' ,
+\Pi^* = U \operatorname{diag}\bigl( \min(1, \theta / 2\lambda_i) \bigr) U^\top ,
 \qquad
 \hat\Sigma^* = \Sigma^{1/2} \Pi^* \Sigma^{1/2} ,
 \qquad
@@ -690,12 +690,12 @@ Collecting the rank-one terms of $K^*$ gives
 ```{math}
 :label: ri_rows
 
-K^* = \sum_i d_i \, (\Sigma^{-1/2} u_i) (\Sigma^{-1/2} u_i)' ,
+K^* = \sum_i d_i \, (\Sigma^{-1/2} u_i) (\Sigma^{-1/2} u_i)^\top ,
 \qquad
 d_i = \max\Bigl( 0, \ \frac{2 \lambda_i}{\theta} - 1 \Bigr) ,
 ```
 
-so the decision maker observes $\sqrt{d_i} \, (\Sigma^{-1/2} u_i)' z$ for each $i$ with $d_i > 0$, and the rows of $G^*$ are those vectors.
+so the decision maker observes $\sqrt{d_i} \, (\Sigma^{-1/2} u_i)^\top z$ for each $i$ with $d_i > 0$, and the rows of $G^*$ are those vectors.
 
 Only $K$ enters {eq}`ri_filter_post` and {eq}`ri_bill`, so the problem pins down $K^*$ and leaves $G^*$ free up to an orthogonal transformation of its rows.
 
@@ -785,7 +785,7 @@ Varying $\theta$ traces a frontier between the nats the decision maker buys and 
 ---
 mystnb:
   figure:
-    caption: The frontier between information bought and loss borne
+    caption: Information bought against loss borne
     name: fig-ri-frontier
 ---
 θ_f = np.exp(np.linspace(np.log(0.02), np.log(20.0), 500))
@@ -831,13 +831,13 @@ for t in (0.3, 0.9, 1.0, 2.5):
 
 Precision bought at $t$ lowers the prior covariance at $t+1$ through {eq}`ri_filter_pred`, so a decision maker who looks ahead buys more of it than the static rule {eq}`ri_waterfill` prescribes.
 
-Take $A = \operatorname{diag}(a_1, \ldots, a_n)$, $CC' = \operatorname{diag}(c_1^2, \ldots, c_n^2)$, and $Q = \operatorname{diag}(q_1, \ldots, q_n)$.
+Take $A = \operatorname{diag}(a_1, \ldots, a_n)$, $CC^\top = \operatorname{diag}(c_1^2, \ldots, c_n^2)$, and $Q = \operatorname{diag}(q_1, \ldots, q_n)$.
 
 The components of $z$ then evolve independently, the covariances stay diagonal, and the problem separates into $n$ scalar problems.
 
 The three assumptions restrict the problem rather than normalize it.
 
-Equation {eq}`ri_Q` builds $Q$ from $A' P B (H + \beta B'PB)^{-1} B' P A$, which is not diagonal for a generic $B$ even when $R$ and $A$ are, so a decision maker who faces {eq}`ri_lq_state` usually solves a matrix problem in $\hat\Sigma_t$ rather than $n$ scalar problems.
+Equation {eq}`ri_Q` builds $Q$ from $A^\top P B (H + \beta B^\topPB)^{-1} B^\top P A$, which is not diagonal for a generic $B$ even when $R$ and $A$ are, so a decision maker who faces {eq}`ri_lq_state` usually solves a matrix problem in $\hat\Sigma_t$ rather than $n$ scalar problems.
 
 We take the separable case to isolate the effect of persistence.
 
@@ -938,7 +938,7 @@ The grid search lands within a grid spacing of the closed form.
 ---
 mystnb:
   figure:
-    caption: Posterior variance and nats spent against persistence
+    caption: Attention and persistence
     name: fig-ri-persistence
 ---
 a_grid = np.linspace(0.0, 0.995, 300)
@@ -981,12 +981,12 @@ for name, a, cc, qq in specs:
 
 {cite:t}`Turmuhambetova2005` works in continuous time, where the hidden state follows $dz_t = (A_{11} z_t + A_{12}) dt + \sigma^z dB_t^z$ and the endogenous signal follows $dy_t = G_t z_t \, dt + dB_t^y$.
 
-Her Riccati equation for the conditional covariance $\gamma_t$ carries the term $-\gamma_t G_t' G_t \gamma_t$, and her Appendix B shows that the signal adds
+Her Riccati equation for the conditional covariance $\gamma_t$ carries the term $-\gamma_t G_t^\top G_t \gamma_t$, and her Appendix B shows that the signal adds
 
 ```{math}
 :label: ri_rate
 
-\frac{d \mathcal{I}_t}{dt} = \tfrac{1}{2} \operatorname{tr} \bigl( G_t' G_t \gamma_t \bigr)
+\frac{d \mathcal{I}_t}{dt} = \tfrac{1}{2} \operatorname{tr} \bigl( G_t^\top G_t \gamma_t \bigr)
 ```
 
 to the rate at which the decision maker acquires information.
@@ -1365,10 +1365,10 @@ for k_j in (50.0, 500.0, 5000.0):
 ```{exercise}
 :label: ri_ex_directions
 
-The decision maker measures the combinations $(\Sigma^{-1/2} u_i)' z$, where $u_i$ are the eigenvectors of $\tilde Q = \Sigma^{1/2} Q \Sigma^{1/2}$, by {eq}`ri_general` and {eq}`ri_rows`.
+The decision maker measures the combinations $(\Sigma^{-1/2} u_i)^\top z$, where $u_i$ are the eigenvectors of $\tilde Q = \Sigma^{1/2} Q \Sigma^{1/2}$, by {eq}`ri_general` and {eq}`ri_rows`.
 
 1. Show that he measures the eigenvectors of $\Sigma$ when $Q = I$, and the eigenvectors of $Q$ when $\Sigma = I$.
-2. Let $n = 2$, let $\Sigma$ have unit variances and correlation $\varrho$, and let $Q = e e'$ with $e = (1, 1)' / \sqrt{2}$, so that the decision maker cares only about the sum of the two components. Compute the direction he measures and the nats he spends as $\varrho$ ranges over $(-1, 1)$, and explain the behavior at $\varrho$ near $-1$.
+2. Let $n = 2$, let $\Sigma$ have unit variances and correlation $\varrho$, and let $Q = e e^\top$ with $e = (1, 1)^\top / \sqrt{2}$, so that the decision maker cares only about the sum of the two components. Compute the direction he measures and the nats he spends as $\varrho$ ranges over $(-1, 1)$, and explain the behavior at $\varrho$ near $-1$.
 3. Construct a $3 \times 3$ example in which the leading measured direction is close to neither the leading eigenvector of $\Sigma$ nor the leading eigenvector of $Q$, and report the angles.
 ```
 
@@ -1384,9 +1384,9 @@ Each $u_i$ is then an eigenvector of $\Sigma$, so $\Sigma^{-1/2} u_i = w_i^{-1/2
 
 At $\Sigma = I$, $\tilde Q = Q$ and $\Sigma^{-1/2} u_i = u_i$, so he measures the eigenvectors of $Q$.
 
-**Part 2.** With $Q = ee'$ of rank one, only one eigenvalue of $\Sigma^{1/2} Q \Sigma^{1/2}$ is positive, so the decision maker measures a single direction.
+**Part 2.** With $Q = ee^\top$ of rank one, only one eigenvalue of $\Sigma^{1/2} Q \Sigma^{1/2}$ is positive, so the decision maker measures a single direction.
 
-That eigenvalue is $e' \Sigma e = 1 + \varrho$.
+That eigenvalue is $e^\top \Sigma e = 1 + \varrho$.
 
 ```{code-cell} ipython3
 e = np.ones(2) / np.sqrt(2)

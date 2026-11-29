@@ -60,7 +60,7 @@ The lecture proceeds as follows.
 
 *The consumer as a linear regulator* describes the matrices that {doc}`lqcontrol` and {doc}`perm_income_cons` use for the model of {doc}`lq_permanent_income`.
 
-*What imprecision costs him* describes the rank bound on $Q$ and the three closed forms that the permanent income model delivers for $H + \beta \tilde B' P \tilde B$, for $Q$, and for $P$.
+*What imprecision costs him* describes the rank bound on $Q$ and the three closed forms that the permanent income model delivers for $H + \beta \tilde B^\top P \tilde B$, for $Q$, and for $P$.
 
 *What he already knows* describes the information his budget hands him and the one dimension of uncertainty it leaves.
 
@@ -127,11 +127,11 @@ y_t = \check{G} z_t ,
 with
 
 $$
-\check{A} = \begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix},
+\check{A} = \begin{bmatrix} 1 & 0 \\ 0 & 0 \end{bmatrix},
 \qquad
-\check{C} = \begin{pmatrix} \sigma_1 & 0 \\ 0 & \sigma_2 \end{pmatrix},
+\check{C} = \begin{bmatrix} \sigma_1 & 0 \\ 0 & \sigma_2 \end{bmatrix},
 \qquad
-\check{G} = \begin{pmatrix} 1 & 1 \end{pmatrix} ,
+\check{G} = \begin{bmatrix} 1 & 1 \end{bmatrix} ,
 $$
 
 so $z_{1t}$ is a permanent component and $z_{2t}$ a purely transitory one.
@@ -139,7 +139,7 @@ so $z_{1t}$ is a permanent component and $z_{2t}$ a purely transitory one.
 Following {doc}`perm_income_cons`, the state is
 
 $$
-x_t = \begin{pmatrix} z_t \\ b_t \end{pmatrix}
+x_t = \begin{bmatrix} z_t \\ b_t \end{bmatrix}
 $$
 
 and the control is $u_t = c_t - \gamma$.
@@ -155,11 +155,11 @@ Those blocks are the whole of the attention problem, so we set $\gamma = 0$ and 
 The budget constraint {eq}`ipi_budget` and the endowment {eq}`ipi_endowment` give the law of motion $x_{t+1} = \tilde A x_t + \tilde B u_t + \tilde C w_{t+1}$ with
 
 $$
-\tilde A = \begin{pmatrix} \check{A} & 0 \\ -R \check{G} & R \end{pmatrix},
+\tilde A = \begin{bmatrix} \check{A} & 0 \\ -R \check{G} & R \end{bmatrix},
 \qquad
-\tilde B = \begin{pmatrix} 0 \\ R \end{pmatrix},
+\tilde B = \begin{bmatrix} 0 \\ R \end{bmatrix},
 \qquad
-\tilde C = \begin{pmatrix} \check{C} \\ 0 \end{pmatrix} .
+\tilde C = \begin{bmatrix} \check{C} \\ 0 \end{bmatrix} .
 $$
 
 The return {eq}`ipi_criterion` puts the weight $R_{\mathrm{LQ}} = 0$ on the state and the weight $H = 1$ on the control.
@@ -211,20 +211,20 @@ def riccati(A, B, R, H, β, tol=1e-16, max_iter=200_000):
 P, F = riccati(A_lq, B_lq, R_lq, H_lq, β)
 ```
 
-The present value of the endowment stream is $\check{G}(I - \beta \check{A})^{-1} z_t$, so total wealth is $\omega' x_t$ with
+The present value of the endowment stream is $\check{G}(I - \beta \check{A})^{-1} z_t$, so total wealth is $\omega^\top x_t$ with
 
 ```{math}
 :label: ipi_w
 
-\omega' = \begin{pmatrix} \check{G}(I - \beta \check{A})^{-1} & -1 \end{pmatrix} .
+\omega^\top = \begin{bmatrix} \check{G}(I - \beta \check{A})^{-1} & -1 \end{bmatrix} .
 ```
 
-The consumption function {eq}`eq:lccf` of {doc}`lq_permanent_income` sets $c_t = (1 - \beta) \omega' x_t$, so
+The consumption function {eq}`eq:lccf` of {doc}`lq_permanent_income` sets $c_t = (1 - \beta) \omega^\top x_t$, so
 
 ```{math}
 :label: ipi_F
 
-F = -(1 - \beta) \omega' .
+F = -(1 - \beta) \omega^\top .
 ```
 
 ```{code-cell} ipython3
@@ -248,12 +248,12 @@ Write $\hat x_t = \mathbb{E}[x_t \mid \mathcal{F}_t]$ for the mean of the state 
 
 L_{\text{full}} + \sum_{t \geq 0} \beta^t \operatorname{tr}(Q \hat\Sigma_t) ,
 \qquad
-Q = R_{\mathrm{LQ}} + \beta \tilde A' P \tilde A - P .
+Q = R_{\mathrm{LQ}} + \beta \tilde A^\top P \tilde A - P .
 ```
 
 Here $P$ solves the Riccati equation {eq}`ri_riccati` of that lecture.
 
-The matrix $F = \beta(H + \beta \tilde B' P \tilde B)^{-1} \tilde B' P \tilde A$ is the feedback matrix that $P$ delivers.
+The matrix $F = \beta(H + \beta \tilde B^\top P \tilde B)^{-1} \tilde B^\top P \tilde A$ is the feedback matrix that $P$ delivers.
 
 The weights $R_{\mathrm{LQ}} = 0$ and $H = 1$ are what {eq}`ipi_criterion` puts on the state and on the control.
 
@@ -272,30 +272,30 @@ Equation {eq}`ri_Q_rank` of {doc}`rational_inattention` writes
 ```{math}
 :label: ipi_rank
 
-Q = F' (H + \beta \tilde B' P \tilde B) F
+Q = F^\top (H + \beta \tilde B^\top P \tilde B) F
 ```
 
-and bounds the rank of $Q$ by the number of controls, because $H + \beta \tilde B' P \tilde B$ is positive definite and carries the dimension of the control.
+and bounds the rank of $Q$ by the number of controls, because $H + \beta \tilde B^\top P \tilde B$ is positive definite and carries the dimension of the control.
 
 A consumer with one control buys information about at most one linear combination of the state, however many components his endowment has, and the combination is the one his decision rule uses.
 
 The permanent income model makes {eq}`ipi_rank` explicit.
 
-With $H = 1$ and $\tilde B = (0, 0, R)'$,
+With $H = 1$ and $\tilde B = (0, 0, R)^\top$,
 
 ```{math}
 :label: ipi_closed
 
-H + \beta \tilde B' P \tilde B = \frac{1}{\beta},
+H + \beta \tilde B^\top P \tilde B = \frac{1}{\beta},
 \qquad
-Q = \frac{1}{\beta} F' F = \frac{(1-\beta)^2}{\beta} \omega \omega' ,
+Q = \frac{1}{\beta} F^\top F = \frac{(1-\beta)^2}{\beta} \omega \omega^\top ,
 \qquad
-P = \frac{1}{1 - \beta} F' F ,
+P = \frac{1}{1 - \beta} F^\top F ,
 ```
 
 in the limit $\varepsilon \downarrow 0$.
 
-Both $Q$ and $P$ are multiples of $\omega\omega'$, so $Q = \tfrac{1-\beta}{\beta} P$.
+Both $Q$ and $P$ are multiples of $\omega\omega^\top$, so $Q = \tfrac{1-\beta}{\beta} P$.
 
 ```{code-cell} ipython3
 S = H_lq + β * B_lq.T @ P @ B_lq
@@ -313,16 +313,16 @@ The identity {eq}`ipi_rank` holds for every $\varepsilon$, because the Riccati e
 
 The three closed forms {eq}`ipi_closed` hold only in the limit, so their residuals scale with $\varepsilon = 10^{-10}$ rather than with a rounding error, with constants that run to a few hundred.
 
-Because $Q$ is proportional to $\omega \omega'$,
+Because $Q$ is proportional to $\omega \omega^\top$,
 
 ```{math}
 :label: ipi_cost_var
 
-\operatorname{tr}(Q \hat\Sigma_t) = \frac{(1-\beta)^2}{\beta} \, \omega' \hat\Sigma_t \omega
-= \frac{1}{\beta} \operatorname{Var}_t \bigl( (1 - \beta) \omega' x_t \bigr) .
+\operatorname{tr}(Q \hat\Sigma_t) = \frac{(1-\beta)^2}{\beta} \, \omega^\top \hat\Sigma_t \omega
+= \frac{1}{\beta} \operatorname{Var}_t \bigl( (1 - \beta) \omega^\top x_t \bigr) .
 ```
 
-The quantity $(1-\beta) \omega' x_t$ is the consumption that a fully informed consumer would choose in the same position.
+The quantity $(1-\beta) \omega^\top x_t$ is the consumption that a fully informed consumer would choose in the same position.
 
 His loss from imprecision at $t$ is therefore $\beta^{-1}$ times the conditional variance of the consumption he would have chosen had he known where he stood.
 
@@ -343,7 +343,7 @@ Reading $y_t = z_{1t} + z_{2t}$ pins down the sum of the two components, so his 
 ```{math}
 :label: ipi_sigmahat
 
-\hat\Sigma_t = h_t \begin{pmatrix} 1 \\ -1 \\ 0 \end{pmatrix} \begin{pmatrix} 1 & -1 & 0 \end{pmatrix} .
+\hat\Sigma_t = h_t \begin{bmatrix} 1 \\ -1 \\ 0 \end{bmatrix} \begin{bmatrix} 1 & -1 & 0 \end{bmatrix} .
 ```
 
 The standard updating formulas give
@@ -370,7 +370,7 @@ $$
 
 which {eq}`eq:kalmangain` of {doc}`lq_permanent_income` writes $\Sigma$; we write $p^{\mathrm{M}}$ because $\Sigma$ here is a covariance matrix of the state.
 
-Substituting {eq}`ipi_sigmahat` and {eq}`ipi_w` into {eq}`ipi_cost_var`, and using $\omega'(1, -1, 0)' = \beta/(1-\beta)$, gives
+Substituting {eq}`ipi_sigmahat` and {eq}`ipi_w` into {eq}`ipi_cost_var`, and using $\omega^\top(1, -1, 0)^\top = \beta/(1-\beta)$, gives
 
 ```{math}
 :label: ipi_beta_h
@@ -396,24 +396,24 @@ print(f"β h                    = {β * g_muth:.8f}")
 
 {doc}`rational_inattention` has the consumer whiten the state by its prior covariance and measure the eigenvectors of $\Sigma^{1/2} Q \Sigma^{1/2}$.
 
-With $Q = q \omega \omega'$ of rank one, $q = (1-\beta)^2/\beta$, that matrix is $q (\Sigma^{1/2}\omega)(\Sigma^{1/2}\omega)'$, whose single eigenvector with a positive eigenvalue is $\Sigma^{1/2}\omega$.
+With $Q = q \omega \omega^\top$ of rank one, $q = (1-\beta)^2/\beta$, that matrix is $q (\Sigma^{1/2}\omega)(\Sigma^{1/2}\omega)^\top$, whose single eigenvector with a positive eigenvalue is $\Sigma^{1/2}\omega$.
 
 The direction the consumer measures is therefore $\Sigma^{-1/2} \Sigma^{1/2}\omega = \omega$, whatever his nonsingular prior covariance.
 
-He buys a noisy reading of $\omega' x_t$, his own wealth.
+He buys a noisy reading of $\omega^\top x_t$, his own wealth.
 
 Reading $y_t$ for free narrows the problem to the subspace of directions that income leaves uncertain, but it does not change the answer.
 
-Writing the columns of $N$ for a basis of that subspace turns the weight into $N' Q N = q (N'\omega)(N'\omega)'$, still of rank one, and the same argument inside the subspace returns the direction $N'\omega$.
+Writing the columns of $N$ for a basis of that subspace turns the weight into $N^\top Q N = q (N^\top\omega)(N^\top\omega)^\top$, still of rank one, and the same argument inside the subspace returns the direction $N^\top\omega$.
 
-A reading of $(N'\omega)'\zeta$, where $\zeta$ holds the coordinates of $x_t$ in the subspace, is a reading of $\omega' x_t$ up to quantities the consumer already knows.
+A reading of $(N^\top\omega)^\top\zeta$, where $\zeta$ holds the coordinates of $x_t$ in the subspace, is a reading of $\omega^\top x_t$ up to quantities the consumer already knows.
 
 Let
 
 $$
 \check{A} = \operatorname{diag}(\rho_1, \ldots, \rho_n),
 \qquad
-\check{G} = \begin{pmatrix} 1 & \cdots & 1 \end{pmatrix} ,
+\check{G} = \begin{bmatrix} 1 & \cdots & 1 \end{bmatrix} ,
 $$
 
 so that $y_t = \sum_i z_{it}$ and the component $z_i$ has persistence $\rho_i$.
@@ -536,7 +536,7 @@ Here the free income observation intervenes between the two, so $\mathcal{G}$ is
 
 ### The information bill
 
-{doc}`rational_inattention` prices a signal at $\tfrac12\log\det(I + \Sigma_t G_t' G_t)$ nats, where $G_t$ holds the combinations the decision maker measures.
+{doc}`rational_inattention` prices a signal at $\tfrac12\log\det(I + \Sigma_t G_t^\top G_t)$ nats, where $G_t$ holds the combinations the decision maker measures.
 
 That lecture adds that a decision maker who also sees an exogenous signal pays the same bill with $\Sigma_t$ replaced by the posterior the exogenous signal alone delivers.
 
@@ -743,7 +743,7 @@ for r, color in ((0.98, 'C0'), (0.60, 'C3'), (0.20, 'C4')):
     for t in range(12):
         h = min(h_star(θ), G(h))
         path.append(h)
-    ax.plot(range(12), path, 'o-', ms=4, lw=1.5, color=color,
+    ax.plot(range(12), path, 'o-', ms=4, lw=2, color=color,
             label=rf'$\theta = {r:.2f}\,\theta^*$')
 
 ax.axhline(g_muth, color='k', linestyle='--', lw=1, label='Muth')
@@ -757,7 +757,7 @@ plt.show()
 
 ## Consumption and debt
 
-Because he reads $y_t$ without noise, $\hat z_{1t} + \hat z_{2t} = y_t$, and the consumption function $c_t = (1-\beta) \omega' \hat x_t$ collapses to
+Because he reads $y_t$ without noise, $\hat z_{1t} + \hat z_{2t} = y_t$, and the consumption function $c_t = (1-\beta) \omega^\top \hat x_t$ collapses to
 
 ```{math}
 :label: ipi_consumption
@@ -829,7 +829,7 @@ paths = {r: impulse_response(r * θ_star)[0] for r, _, _ in specs}
 ---
 mystnb:
   figure:
-    caption: Consumption and debt under bought and given information
+    caption: Impulse responses of consumption and debt
     name: fig-ipi-irf
 ---
 fig, axes = plt.subplots(2, 2, figsize=(11, 7.5))
@@ -840,10 +840,9 @@ for col, shock in enumerate(('permanent', 'transitory')):
         ax.plot(full[shock][series], color='k', linestyle='--', lw=1,
                 label='full information')
         for r, color, label in specs:
-            ax.plot(paths[r][shock][series], lw=1.8, color=color, label=label)
+            ax.plot(paths[r][shock][series], lw=2, color=color, label=label)
         ax.set_xlabel('periods after the shock')
-        ax.set_ylabel(f'response of ${symbol}$')
-        ax.set_title(f'{shock} shock')
+        ax.set_ylabel(f'response of ${symbol}$, {shock} shock')
         if row == 0 and col == 0:
             ax.legend()
 
@@ -889,9 +888,9 @@ A consumer paying $0.05 \theta^*$ per nat comes within ten percent of the fully 
 
 Inattention does not smooth his consumption.
 
-His consumption growth is $\Delta c_{t+1} = (1-\beta)\omega' \eta_{t+1}$, where the news $\eta_{t+1}$ has the covariance $\Sigma_{t+1} - \hat\Sigma_{t+1}$ that {doc}`rational_inattention` derives from the law of total variance.
+His consumption growth is $\Delta c_{t+1} = (1-\beta)\omega^\top \eta_{t+1}$, where the news $\eta_{t+1}$ has the covariance $\Sigma_{t+1} - \hat\Sigma_{t+1}$ that {doc}`rational_inattention` derives from the law of total variance.
 
-Substituting $\Sigma_{t+1} = \operatorname{diag}(p_{t+1}, \sigma_2^2, 0)$ and {eq}`ipi_sigmahat`, and using $\omega'(1,-1,0)' = \beta/(1-\beta)$ again, gives
+Substituting $\Sigma_{t+1} = \operatorname{diag}(p_{t+1}, \sigma_2^2, 0)$ and {eq}`ipi_sigmahat`, and using $\omega^\top(1,-1,0)^\top = \beta/(1-\beta)$ again, gives
 
 ```{math}
 :label: ipi_var_dc
@@ -924,7 +923,7 @@ His revisions add noise on top of the news that a fully informed consumer respon
 
 Consumption remains a martingale under his own information at every price.
 
-His estimate obeys $\hat x_{t+1} = (\tilde A - \tilde B F)\hat x_t + \eta_{t+1}$ with $\mathbb{E}_t \eta_{t+1} = 0$, so $c_t = (1-\beta)\omega' \hat x_t$ is a martingale if $\omega'(\tilde A - \tilde B F) = \omega'$.
+His estimate obeys $\hat x_{t+1} = (\tilde A - \tilde B F)\hat x_t + \eta_{t+1}$ with $\mathbb{E}_t \eta_{t+1} = 0$, so $c_t = (1-\beta)\omega^\top \hat x_t$ is a martingale if $\omega^\top(\tilde A - \tilde B F) = \omega^\top$.
 
 ```{code-cell} ipython3
 print(f"ω'(A - BF) = {ω @ (A_lq - B_lq @ F)}")
@@ -944,28 +943,28 @@ The decomposition {eq}`ipi_decomposition` and the per-period cost {eq}`ipi_beta_
 
 L_{\text{full}} + \frac{\beta h^*}{1 - \beta} ,
 \qquad
-L_{\text{full}} = \operatorname{tr}(P \Sigma_0) + \frac{\beta}{1-\beta} \operatorname{tr}(P \tilde C \tilde C') ,
+L_{\text{full}} = \operatorname{tr}(P \Sigma_0) + \frac{\beta}{1-\beta} \operatorname{tr}(P \tilde C \tilde C^\top) ,
 ```
 
 at a consumer who holds $h_t = h^*$ from date zero.
 
-The date-zero mean $\bar x_0$ is zero here, which drops the term $\bar x_0' P \bar x_0$ that {eq}`ri_full_info` of {doc}`rational_inattention` carries.
+The date-zero mean $\bar x_0$ is zero here, which drops the term $\bar x_0^\top P \bar x_0$ that {eq}`ri_full_info` of {doc}`rational_inattention` carries.
 
 We start the consumer at the date-zero conditional variance his own plan sustains, $\Sigma_0 = \operatorname{diag}(h^* + \sigma_1^2, \sigma_2^2, 0)$, so $\Sigma_0$ moves with $\theta$ and carries a second $h^*$ into the table below.
 
-With $P = (1-\beta)\omega\omega'$ the two pieces are
+With $P = (1-\beta)\omega\omega^\top$ the two pieces are
 
 ```{math}
 :label: ipi_split
 
-\operatorname{tr}(P \Sigma_0) + \frac{\beta}{1-\beta}\operatorname{tr}(P \tilde C \tilde C')
-= \underbrace{\frac{1}{1-\beta}\operatorname{tr}(P \tilde C \tilde C')}_{\text{free of the plan}}
+\operatorname{tr}(P \Sigma_0) + \frac{\beta}{1-\beta}\operatorname{tr}(P \tilde C \tilde C^\top)
+= \underbrace{\frac{1}{1-\beta}\operatorname{tr}(P \tilde C \tilde C^\top)}_{\text{free of the plan}}
 + \frac{h^*}{1-\beta} ,
 ```
 
-because $\Sigma_0 = \tilde C \tilde C' + \operatorname{diag}(h^*, 0, 0)$.
+because $\Sigma_0 = \tilde C \tilde C^\top + \operatorname{diag}(h^*, 0, 0)$.
 
-The term under the brace is what a fully informed consumer bears, since $h^* = 0$ leaves him $\Sigma_0 = \tilde C \tilde C'$, and it comes to $9.09$ at this calibration.
+The term under the brace is what a fully informed consumer bears, since $h^* = 0$ leaves him $\Sigma_0 = \tilde C \tilde C^\top$, and it comes to $9.09$ at this calibration.
 
 Against a fully informed consumer he bears $(1+\beta) h^* / (1-\beta)$, which is $39 h^*$ at $\beta = 0.95$, because his plan worsens his date-zero prior as well as every posterior after it.
 
@@ -1023,7 +1022,7 @@ The residual reports $\varepsilon = 10^{-10}$ and not the truncation of the sum 
 
 The function `exact_loss` never touches $P$, so the gap measures the error that $\varepsilon$ puts into $P$, and $(P_\varepsilon - P)/\varepsilon$ has the diagonal $(0, 19, 20)$ against the exact $P$ of {eq}`ipi_closed`.
 
-The gap is therefore about $34\varepsilon$ and does not move with $\theta$, because $\Sigma_0$ and $\tilde C \tilde C'$ are diagonal, so only that diagonal enters, and the plan moves $\Sigma_0$ only in the entry where it vanishes.
+The gap is therefore about $34\varepsilon$ and does not move with $\theta$, because $\Sigma_0$ and $\tilde C \tilde C^\top$ are diagonal, so only that diagonal enters, and the plan moves $\Sigma_0$ only in the entry where it vanishes.
 
 Muth's consumer bears fifteen percent more than a fully informed consumer, and a consumer at $\theta = 0.3\theta^*$ five percent more.
 
@@ -1039,13 +1038,13 @@ Equation {eq}`ri_Q` of {doc}`rational_inattention` makes $Q$ vanish when $\tilde
 
 A consumer who cannot act on what he learns buys nothing, and the consumer here acts through his debt, which $\tilde B$ carries.
 
-The definition $Q = R_{\mathrm{LQ}} + \beta \tilde A' P \tilde A - P$ separates a reward from a deterrent, and the derivation of {eq}`ipi_decomposition` in {doc}`rational_inattention` identifies the source of each.
+The definition $Q = R_{\mathrm{LQ}} + \beta \tilde A^\top P \tilde A - P$ separates a reward from a deterrent, and the derivation of {eq}`ipi_decomposition` in {doc}`rational_inattention` identifies the source of each.
 
 The term $R_{\mathrm{LQ}}$ is what a unit of conditional variance costs through the return directly, and it is zero here.
 
 The term $-P$ is the deterrent: a sharper posterior at $t$ makes the news $\eta_t$ that arrives at $t$ more variable, because the law of total variance gives $\eta_t$ the covariance $\Sigma_t - \hat\Sigma_t$, and that variability costs the consumer $\operatorname{tr}(P(\Sigma_t - \hat\Sigma_t))$.
 
-The term $\beta \tilde A' P \tilde A$ is the reward: a sharper posterior at $t$ is a sharper prior at $t+1$.
+The term $\beta \tilde A^\top P \tilde A$ is the reward: a sharper posterior at $t$ is a sharper prior at $t+1$.
 
 ```{code-cell} ipython3
 print(f"R_LQ            diag  {np.diag(R_lq)}")
@@ -1073,7 +1072,7 @@ where $\gamma$ is the posterior variance of his wealth and $\vartheta$ scales hi
 
 Her $\gamma$ is the posterior variance and not the bliss consumption of {eq}`ipi_criterion`, and her $\kappa_t$ is a rate of information and not the weight {eq}`ipi_update` puts on a purchased signal.
 
-Her condition sets $\kappa^* > 0$, so $-V_\gamma$ exceeds $-\tfrac12 V_{\hat W \hat W} > 0$, and that reward corresponds to $\beta \tilde A' P \tilde A$ here.
+Her condition sets $\kappa^* > 0$, so $-V_\gamma$ exceeds $-\tfrac12 V_{\hat W \hat W} > 0$, and that reward corresponds to $\beta \tilde A^\top P \tilde A$ here.
 
 Her $\tfrac12 V_{\hat W \hat W} < 0$ is the deterrent and corresponds to $-P$: buying precision makes his estimate of his own wealth more volatile, and a concave agent refuses the extra volatility.
 
@@ -1095,7 +1094,7 @@ We organize the lecture around the rank bound {eq}`ipi_rank`.
 
 A decision maker with $m$ controls pays to learn at most $m$ linear combinations of the state, whatever the dimension of the state and whatever the persistence of its components, because imprecision reaches his objective only through the actions he takes.
 
-For the permanent income consumer $m = 1$, and he buys a reading of his wealth $\omega' x_t$, which weights an endowment component of persistence $\rho$ by $1/(1-\beta\rho)$.
+For the permanent income consumer $m = 1$, and he buys a reading of his wealth $\omega^\top x_t$, which weights an endowment component of persistence $\rho$ by $1/(1-\beta\rho)$.
 
 He already knows $b_t$ and the sum of the components, so what he pays for is the persistence-weighted combination {eq}`ipi_persistence`, which weights that component by $\beta\rho/(1-\beta\rho)$ and a purely transitory one by zero.
 
@@ -1152,7 +1151,7 @@ The consumer buys nothing when the left side of {eq}`ipi_euler` is non-positive 
 ---
 mystnb:
   figure:
-    caption: The price at which the consumer stops buying
+    caption: The threshold price of information
     name: fig-ipi-threshold
 ---
 def threshold(s1, s2):
@@ -1405,7 +1404,7 @@ The consumer who chooses $h$ at date zero inherits $\mathcal{G}(h_{-1})$ instead
 ---
 mystnb:
   figure:
-    caption: The frontier between nats bought and loss borne
+    caption: Nats bought against loss borne
     name: fig-ipi-frontier
 ---
 def nats_paid(h):
