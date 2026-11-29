@@ -48,15 +48,14 @@ The model is useful for studying
 
 We derive the consumer's optimal consumption function, present two state-space representations of the optimal decision rule, and illustrate them with two classic examples.
 
-This is the first of four lectures on the LQ permanent income model.
+This is the first of five lectures on the LQ permanent income model.
 
-The two sequels build directly on the tools developed here.
+Four sequels build on the tools developed here.
 
 - {doc}`lq_bewley_complete_markets` studies the cross-section behavior of consumption and embeds the single consumer in closed economies with incomplete and complete markets.
 - {doc}`lq_robust_smoothing` studies a consumer who distrusts his model of income and engages in precautionary savings.
 - {doc}`lq_robust_bewley` combines the two, building a Bewley economy whose consumers differ in how much they distrust their income model.
-
-{doc}`inattentive_permanent_income` takes up the Kalman gain $K$ of the Muth example below and lets the consumer buy it, paying a price per nat of information to sharpen the split between permanent and transitory income that he reads off his own endowment.
+- {doc}`inattentive_permanent_income` takes up the Kalman gain $K$ of the Muth example below and lets the consumer buy it, paying a price per nat of information to sharpen the split between permanent and transitory income that he reads off his own endowment.
 
 Let's begin with some imports.
 
@@ -424,7 +423,7 @@ By contrast, the first difference of consumption is IID by {eq}`eq:consexample2`
 
 The modeler hands this consumer his gain $K$.
 
-{doc}`inattentive_permanent_income` instead charges him a price $\theta$ per nat of information, has him choose how precisely to resolve the split, and derives a price $\theta^*$ above which he settles for exactly the Muth gain {eq}`eq:kalmangain`.
+{doc}`inattentive_permanent_income` instead charges him a price $\theta$ per nat of information, has him choose how precisely to resolve the split, and derives a price $\theta^*$ above which he settles for the Muth gain {eq}`eq:kalmangain`.
 
 ### Implementation
 
