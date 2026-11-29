@@ -58,21 +58,21 @@ His consumption responds to a permanent shock sluggishly and to a transitory sho
 
 The lecture proceeds as follows.
 
-The consumer as a linear regulator describes the matrices that {doc}`lqcontrol` and {doc}`perm_income_cons` use for the model of {doc}`lq_permanent_income`.
+*The consumer as a linear regulator* describes the matrices that {doc}`lqcontrol` and {doc}`perm_income_cons` use for the model of {doc}`lq_permanent_income`.
 
-What imprecision costs him describes the rank bound on $Q$ and the three closed forms that the permanent income model delivers for $H + \beta \tilde B' P \tilde B$, for $Q$, and for $P$.
+*What imprecision costs him* describes the rank bound on $Q$ and the three closed forms that the permanent income model delivers for $H + \beta \tilde B' P \tilde B$, for $Q$, and for $P$.
 
-What he already knows describes the information his budget hands him and the one dimension of uncertainty it leaves.
+*What he already knows* describes the information his budget hands him and the one dimension of uncertainty it leaves.
 
-What he buys describes the single combination of the endowment components that his signal reports.
+*What he buys* describes the single combination of the endowment components that his signal reports.
 
-How much he buys describes his bill, his Euler equation for precision, the price $\theta^*$ at which he stops buying, and the transition of a consumer who starts well informed.
+*How much he buys* describes his bill, his Euler equation for precision, the price $\theta^*$ at which he stops buying, and the transition of a consumer who starts well informed.
 
-Consumption and debt describes his impulse responses and his consumption growth.
+*Consumption and debt* describes his impulse responses and his consumption growth.
 
-What the plan costs describes the loss decomposition of {doc}`rational_inattention` and checks it against an exact calculation.
+*What the plan costs* describes the loss decomposition of {doc}`rational_inattention` and checks it against an exact calculation.
 
-Two forces in the weight on conditional variance describes the reward and the deterrent inside $Q$ and compares them with the two terms that {cite:t}`Turmuhambetova2005` found in her continuous-time model.
+*Two forces in the weight on conditional variance* describes the reward and the deterrent inside $Q$ and compares them with the two terms that {cite:t}`Turmuhambetova2005` found in her continuous-time model.
 
 ### Related lectures
 
@@ -248,7 +248,7 @@ Write $\hat x_t = \mathbb{E}[x_t \mid \mathcal{F}_t]$ for the mean of the state 
 
 L_{\text{full}} + \sum_{t \geq 0} \beta^t \operatorname{tr}(Q \hat\Sigma_t) ,
 \qquad
-Q = R_{\mathrm{LQ}} + \beta \tilde A' P \tilde A - P ,
+Q = R_{\mathrm{LQ}} + \beta \tilde A' P \tilde A - P .
 ```
 
 Here $P$ solves the Riccati equation {eq}`ri_riccati` of that lecture.
@@ -479,7 +479,7 @@ for ρ in [(1.0, 0.0), (1.0, 0.8, 0.0), (1.0, 0.8, 0.5, 0.0)]:
     print(f"persistences ρ          = {np.array(ρ)}")
     print(f"  present-value ω       = {np.round(ω_z, 4)}")
     print(f"  combination he measures = {np.round(canonical(combos[:, 0]), 4)}")
-    print(f"  βρ/(1-βρ), normalised = {np.round(pers / np.abs(pers).max(), 4)}")
+    print(f"  βρ/(1-βρ), normalized = {np.round(pers / np.abs(pers).max(), 4)}")
     print(f"  positive eigenvalues  = {int((λ > 1e-12).sum())} of {n - 1}\n")
 ```
 
@@ -505,7 +505,7 @@ for trial in range(4):
           f"positive eigenvalues {int((λ > 1e-12).sum())}")
 
 pers = np.array([β * r / (1 - β * r) for r in ρ_test])
-print(f"\nβρ/(1-βρ), normalised:  {np.round(pers / np.abs(pers).max(), 6)}")
+print(f"\nβρ/(1-βρ), normalized:  {np.round(pers / np.abs(pers).max(), 6)}")
 ```
 
 Whitening by the prior decides how precisely he measures, and the rank-one $Q$ decides what he measures.
@@ -658,7 +658,7 @@ for r in (0.02, 0.05, 0.2, 0.5, 0.8, 0.99, 1.0, 2.0):
           f"{1 - h/g_muth:6.1%}")
 ```
 
-A consumer facing $0.99\theta^*$ holds his posterior variance 0.9 per cent below Muth's, and a consumer facing $0.02\theta^*$ holds it 97 per cent below and pays 1.44 nats a period for it.
+A consumer facing $0.99\theta^*$ holds his posterior variance 0.9 percent below Muth's, and a consumer facing $0.02\theta^*$ holds it 97 percent below and pays 1.44 nats a period for it.
 
 {numref}`fig-ipi-hstar` traces $h^*$ and the nats he buys across prices.
 
@@ -736,14 +736,14 @@ mystnb:
 ---
 fig, ax = plt.subplots()
 
-for r, colour in ((0.98, 'C0'), (0.60, 'C3'), (0.20, 'C4')):
+for r, color in ((0.98, 'C0'), (0.60, 'C3'), (0.20, 'C4')):
     θ = r * θ_star
     h = 0.0
     path = []
     for t in range(12):
         h = min(h_star(θ), G(h))
         path.append(h)
-    ax.plot(range(12), path, 'o-', ms=4, lw=1.5, color=colour,
+    ax.plot(range(12), path, 'o-', ms=4, lw=1.5, color=color,
             label=rf'$\theta = {r:.2f}\,\theta^*$')
 
 ax.axhline(g_muth, color='k', linestyle='--', lw=1, label='Muth')
@@ -839,8 +839,8 @@ for col, shock in enumerate(('permanent', 'transitory')):
         ax = axes[row, col]
         ax.plot(full[shock][series], color='k', linestyle='--', lw=1,
                 label='full information')
-        for r, colour, label in specs:
-            ax.plot(paths[r][shock][series], lw=1.8, color=colour, label=label)
+        for r, color, label in specs:
+            ax.plot(paths[r][shock][series], lw=1.8, color=color, label=label)
         ax.set_xlabel('periods after the shock')
         ax.set_ylabel(f'response of ${symbol}$')
         ax.set_title(f'{shock} shock')
@@ -885,7 +885,7 @@ Having saved too much of the permanent shock, he ends holding assets that suppor
 
 Having consumed too much of the transitory shock, he ends with a long-run consumption response of $0$ against the $0.015$ that a fully informed consumer carries.
 
-A consumer paying $0.05 \theta^*$ per nat comes within ten per cent of the fully informed response to the permanent shock on impact, and still over-responds to the transitory shock by half.
+A consumer paying $0.05 \theta^*$ per nat comes within ten percent of the fully informed response to the permanent shock on impact, and still over-responds to the transitory shock by half.
 
 Inattention does not smooth his consumption.
 
@@ -916,11 +916,11 @@ print(f"\nat Muth's corner, from {var_full + (1 - β**2) * h_m:.10f}")
 print(f"and from [1 - β(1-K)]²(p + σ2²) {(1 - β*(1 - K_muth))**2 * (p_muth + σ2**2):.10f}")
 ```
 
-Muth's consumer bears fifteen per cent more variance in his consumption growth than a fully informed consumer bears.
+Muth's consumer bears fifteen percent more variance in his consumption growth than a fully informed consumer bears.
 
 Equation {eq}`ipi_var_dc` and the response $1 - \beta(1-K)$ of {eq}`eq:consexample2`, which multiplies an income innovation of variance $p^{\mathrm{M}} + \sigma_2^2$, agree at Muth's corner to the last digit printed.
 
-His revisions add noise on top of the news that a fully informed consumer responds to, and buying attention removes most of it: the excess falls from fifteen per cent to one per cent as the price falls from $\theta^*$ to $0.05\theta^*$.
+His revisions add noise on top of the news that a fully informed consumer responds to, and buying attention removes most of it: the excess falls from fifteen percent to one percent as the price falls from $\theta^*$ to $0.05\theta^*$.
 
 Consumption remains a martingale under his own information at every price.
 
@@ -965,7 +965,7 @@ With $P = (1-\beta)\omega\omega'$ the two pieces are
 
 because $\Sigma_0 = \tilde C \tilde C' + \operatorname{diag}(h^*, 0, 0)$.
 
-The bracket is what a fully informed consumer bears, since $h^* = 0$ leaves him $\Sigma_0 = \tilde C \tilde C'$, and it comes to $9.09$ at this calibration.
+The term under the brace is what a fully informed consumer bears, since $h^* = 0$ leaves him $\Sigma_0 = \tilde C \tilde C'$, and it comes to $9.09$ at this calibration.
 
 Against a fully informed consumer he bears $(1+\beta) h^* / (1-\beta)$, which is $39 h^*$ at $\beta = 0.95$, because his plan worsens his date-zero prior as well as every posterior after it.
 
@@ -1021,15 +1021,15 @@ The two accounts agree to nine digits.
 
 The residual reports $\varepsilon = 10^{-10}$ and not the truncation of the sum at $T = 4000$, which contributes about $\beta^{4000} \approx 10^{-89}$.
 
-The function `exact_loss` never touches $P$, so the gap measures the error that $\varepsilon$ puts into $P$, and $(P_\varepsilon - P)/\varepsilon$ comes to $\operatorname{diag}(0, 19, 20)$ against the exact $P$ of {eq}`ipi_closed`.
+The function `exact_loss` never touches $P$, so the gap measures the error that $\varepsilon$ puts into $P$, and $(P_\varepsilon - P)/\varepsilon$ has the diagonal $(0, 19, 20)$ against the exact $P$ of {eq}`ipi_closed`.
 
-The gap is therefore about $34\varepsilon$ and does not move with $\theta$, because the plan moves $\Sigma_0$ only in the entry where that sensitivity vanishes.
+The gap is therefore about $34\varepsilon$ and does not move with $\theta$, because $\Sigma_0$ and $\tilde C \tilde C'$ are diagonal, so only that diagonal enters, and the plan moves $\Sigma_0$ only in the entry where it vanishes.
 
-Muth's consumer bears fifteen per cent more than a fully informed consumer, and a consumer at $\theta = 0.3\theta^*$ five per cent more.
+Muth's consumer bears fifteen percent more than a fully informed consumer, and a consumer at $\theta = 0.3\theta^*$ five percent more.
 
 Those shares are the excess variance of {eq}`ipi_var_dc` again, and not by coincidence.
 
-The bracket of {eq}`ipi_split` equals $\operatorname{Var}(\Delta c)$ under full information divided by $(1-\beta)^2$, and $(1+\beta)h/(1-\beta)$ equals $(1-\beta^2)h$ divided by $(1-\beta)^2$, so the two ratios are the same number at any calibration.
+The term under the brace in {eq}`ipi_split` equals $\operatorname{Var}(\Delta c)$ under full information divided by $(1-\beta)^2$, and $(1+\beta)h/(1-\beta)$ equals $(1-\beta^2)h$ divided by $(1-\beta)^2$, so the two ratios are the same number at any calibration.
 
 The fraction of his loss that his imprecision carries is the fraction by which his consumption growth is too volatile.
 
@@ -1260,14 +1260,14 @@ print(f"rank of the endowment block = "
       f"{np.linalg.matrix_rank(Q_d[:3, :3], tol=1e-9)}")
 print(f"\nF =\n{np.round(F_d, 6)}")
 print(f"\nratio of the two rows over the endowment components: "
-      f"{np.round(F_d[1, :3] / F_d[0, :3], 8)}")
+      f"{np.round(F_d[1, :3] / F_d[0, :3], 6)}")
 ```
 
 **Parts 1 and 2.** $Q$ has rank two, as {eq}`ipi_rank` allows with two controls, but the block of $Q$ that multiplies the three endowment components has rank one.
 
 The consumer still buys one number.
 
-**Part 3.** The two rows of $F$ are proportional over the endowment components, to the eight digits the cell prints.
+**Part 3.** The two rows of $F$ are proportional over the endowment components, to the six digits the cell prints.
 
 Both controls respond to the endowment only through the present value $\check G(I - \beta\check A)^{-1}z_t$, because the endowment reaches the consumer's problem only through the one budget constraint, which contains that one number.
 
@@ -1324,8 +1324,6 @@ He spends on finding out how rich he is and on finding out how large a stock he 
 The prior here is the model's own, with $\tau$ at its stationary variance, and both the entry prices and the two directions move with it.
 
 The rank of the hidden block does not, and the rank is what the exercise asks about.
-
-The cell applies the static water-filling rule rather than the dynamic Euler equation {eq}`ipi_euler`, so it understates what a forward-looking consumer buys.
 
 The cell also applies the static water-filling rule rather than the dynamic Euler equation {eq}`ipi_euler`, so it understates how much a forward-looking consumer buys.
 
@@ -1470,7 +1468,7 @@ for r in (0.1, 0.2, 0.4, 0.6, 0.8, 0.95):
 
 The slope matches $-\theta$ to seven digits, so the dynamic frontier has the same slope as the static one of {doc}`rational_inattention`.
 
-The stationary measure makes it look steeper, by 0.8 per cent at $\theta = 0.1\theta^*$ and 2.9 per cent at $\theta = 0.95\theta^*$, and the factor the cell prints accounts for the whole of the difference.
+The stationary measure makes it look steeper, by 0.8 percent at $\theta = 0.1\theta^*$ and 2.9 percent at $\theta = 0.95\theta^*$, and the factor the cell prints accounts for the whole of the difference.
 
 Muth's consumer sits at the origin of the horizontal axis, bearing $\beta g^{\mathrm{M}}/(1-\beta) = 0.668$.
 

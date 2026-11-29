@@ -60,29 +60,29 @@ The conditional covariance then evolves without reference to the realized data, 
 
 The lecture proceeds as follows.
 
-Three control problems poses the full information, partial information, and endogenous information problems.
+*Three control problems* poses the full information, partial information, and endogenous information problems.
 
-Measuring the flow of information prices a signal with Shannon's mutual information.
+*Measuring the flow of information* prices a signal with Shannon's mutual information.
 
-The filter and the information bill writes the recursions that the price applies to.
+*The filter and the information bill* writes the recursions that the price applies to.
 
-Separation states the property that makes the conditional mean and covariance sufficient.
+*Separation* states the property that makes the conditional mean and covariance sufficient.
 
-Signals and measurement errors reads the choice of a signal as the choice of a measurement error.
+*Signals and measurement errors* reads the choice of a signal as the choice of a measurement error.
 
-What imprecision costs derives the loss that an imprecise estimate inflicts on a decision maker who faces a quadratic return.
+*What imprecision costs* derives the loss that an imprecise estimate inflicts on a decision maker who faces a quadratic return.
 
-How precisely to measure answers the first question, and What to measure answers the second.
+*How precisely to measure* answers the first question, and *What to measure* answers the second.
 
-The frontier traces the curve between information bought and loss borne.
+*The frontier* traces the curve between information bought and loss borne.
 
-The dynamic problem lets precision bought today lower tomorrow's prior covariance.
+*The dynamic problem* lets precision bought today lower tomorrow's prior covariance.
 
-Turmuhambetova's continuous-time rate recovers her formulas as the period shrinks.
+*Turmuhambetova's continuous-time rate* recovers her formulas as the period shrinks.
 
-Turmuhambetova's applications reports her permanent income and portfolio results.
+*Turmuhambetova's applications* reports her permanent income and portfolio results.
 
-Attention and robustness compares her decision maker with the robust decision maker of {doc}`lq_robust_smoothing` and {doc}`robust_permanent_income`.
+*Attention and robustness* compares her decision maker with the robust decision maker of {doc}`lq_robust_smoothing` and {doc}`robust_permanent_income`.
 
 {doc}`inattentive_permanent_income` carries the apparatus into the permanent income model of {doc}`lq_permanent_income`, where the rank bound {eq}`ri_Q_rank` leaves the consumer one number to buy and a closed-form price at which he stops buying it.
 
@@ -123,6 +123,7 @@ Its experiments have finitely many outcomes; the decision maker here picks a Gau
 ```{code-cell} ipython3
 import numpy as np
 import matplotlib.pyplot as plt
+from scipy.integrate import solve_ivp
 from scipy.optimize import brentq, minimize
 ```
 
@@ -1340,8 +1341,6 @@ for ā_x in (-3.0, -2.0, -1.0, -0.5):
 Integrating the rate along the path reproduces $\tfrac{\theta}{2}\log(\gamma_0/\gamma_1)$ at every $k$.
 
 ```{code-cell} ipython3
-from scipy.integrate import solve_ivp
-
 θ_j, γ_0, γ_1 = 1.3, 4.0, 0.9
 
 def rate_and_bill(t, y, k):
@@ -1369,7 +1368,7 @@ for k_j in (50.0, 500.0, 5000.0):
 The decision maker measures the combinations $(\Sigma^{-1/2} u_i)' z$, where $u_i$ are the eigenvectors of $\tilde Q = \Sigma^{1/2} Q \Sigma^{1/2}$, by {eq}`ri_general` and {eq}`ri_rows`.
 
 1. Show that he measures the eigenvectors of $\Sigma$ when $Q = I$, and the eigenvectors of $Q$ when $\Sigma = I$.
-2. Let $n = 2$, let $\Sigma$ have unit variances and correlation $\varrho$, and let $Q = e e'$ with $e = (1, 1)' / \sqrt{2}$, so that the decision maker cares only about the sum of the two components. Compute the direction he measures and the nats he spends as $\varrho$ ranges over $(-1, 1)$, and explain the behaviour at $\varrho$ near $-1$.
+2. Let $n = 2$, let $\Sigma$ have unit variances and correlation $\varrho$, and let $Q = e e'$ with $e = (1, 1)' / \sqrt{2}$, so that the decision maker cares only about the sum of the two components. Compute the direction he measures and the nats he spends as $\varrho$ ranges over $(-1, 1)$, and explain the behavior at $\varrho$ near $-1$.
 3. Construct a $3 \times 3$ example in which the leading measured direction is close to neither the leading eigenvector of $\Sigma$ nor the leading eigenvector of $Q$, and report the angles.
 ```
 
