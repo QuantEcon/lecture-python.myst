@@ -419,7 +419,7 @@ Fourth, add $\sum_t \beta^t \operatorname{tr}(R \hat\Sigma_t)$ from the first st
 
 The terms in $P$ telescope: $-\operatorname{tr}(P \hat\Sigma_0) - \sum_{t \geq 0} \beta^{t+1} \operatorname{tr}(P \hat\Sigma_{t+1})$ collects into $-\sum_{t \geq 0} \beta^t \operatorname{tr}(P \hat\Sigma_t)$.
 
-Substituting $\Sigma_{t+1} = A \hat\Sigma_t A^\top + C C^\top$ turns $\sum_{t \geq 0}\beta^{t+1}\operatorname{tr}(P\Sigma_{t+1})$ into $\sum_{t \geq 0}\beta^{t+1}\operatorname{tr}(A^\topPA\,\hat\Sigma_t)$ plus the geometric sum $\tfrac{\beta}{1-\beta}\operatorname{tr}(PCC^\top)$.
+Substituting $\Sigma_{t+1} = A \hat\Sigma_t A^\top + C C^\top$ turns $\sum_{t \geq 0}\beta^{t+1}\operatorname{tr}(P\Sigma_{t+1})$ into $\sum_{t \geq 0}\beta^{t+1}\operatorname{tr}(A^\top PA\,\hat\Sigma_t)$ plus the geometric sum $\tfrac{\beta}{1-\beta}\operatorname{tr}(PCC^\top)$.
 
 The coefficient on $\hat\Sigma_t$ is then $R - P + \beta A^\top P A$, which is $Q$.
 
@@ -441,7 +441,7 @@ Substituting $A^\top P B = \beta^{-1} F^\top(H + \beta B^\top P B)$ into {eq}`ri
 Q = F^\top (H + \beta B^\top P B) F ,
 ```
 
-which bounds the rank of $Q$ by the number of controls, because $H + \beta B^\topPB$ is positive definite and carries the dimension of $u_t$.
+which bounds the rank of $Q$ by the number of controls, because $H + \beta B^\top PB$ is positive definite and carries the dimension of $u_t$.
 
 A decision maker with $m$ controls therefore buys information about at most $m$ linear combinations of the state, however large $n$ is, and those combinations are the rows of his own decision rule.
 
@@ -837,7 +837,7 @@ The components of $z$ then evolve independently, the covariances stay diagonal, 
 
 The three assumptions restrict the problem rather than normalize it.
 
-Equation {eq}`ri_Q` builds $Q$ from $A^\top P B (H + \beta B^\topPB)^{-1} B^\top P A$, which is not diagonal for a generic $B$ even when $R$ and $A$ are, so a decision maker who faces {eq}`ri_lq_state` usually solves a matrix problem in $\hat\Sigma_t$ rather than $n$ scalar problems.
+Equation {eq}`ri_Q` builds $Q$ from $A^\top P B (H + \beta B^\top PB)^{-1} B^\top P A$, which is not diagonal for a generic $B$ even when $R$ and $A$ are, so a decision maker who faces {eq}`ri_lq_state` usually solves a matrix problem in $\hat\Sigma_t$ rather than $n$ scalar problems.
 
 We take the separable case to isolate the effect of persistence.
 
