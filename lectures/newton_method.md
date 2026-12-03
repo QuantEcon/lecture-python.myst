@@ -719,6 +719,12 @@ e_p.item()
 
 This is indeed a very small error.
 
+Here is how many times the solver evaluated $e$:
+
+```{code-cell} ipython3
+solution.nfev
+```
+
 
 #### Adding gradient information
 
@@ -764,12 +770,16 @@ solution = root(
 
 The result is essentially unchanged: in this low-dimensional example, the default finite-difference approximation already works well.
 
-Supplying the Jacobian reduces the number of function evaluations in this run:
-
 ```{code-cell} ipython3
 p = solution.x
 e_p = jnp.max(jnp.abs(e(p, A, b, c)))
 e_p.item()
+```
+
+Supplying the Jacobian does reduce the number of function evaluations, since the solver no longer needs extra evaluations of $e$ to approximate the Jacobian by finite differences:
+
+```{code-cell} ipython3
+solution.nfev
 ```
 
 #### Using Newton's method
