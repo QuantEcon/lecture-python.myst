@@ -1054,6 +1054,13 @@ beliefs that are the buyer types here, and to
 {doc}`information_market_equilibrium` for what happens when information is transmitted
 by prices rather than sold directly.
 
+{doc}`information_transfer` studies a related screening problem without prices: a planner
+offers an informed agent a menu of lotteries over her own actions.
+
+{doc}`rational_inattention` takes the buyer's side with the price already set: a decision
+maker who pays a fixed price per nat of mutual information chooses how precisely, and in
+which directions of a hidden state, to measure it.
+
 ## Exercises
 
 ```{exercise-start}

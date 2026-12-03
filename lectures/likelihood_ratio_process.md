@@ -30,7 +30,7 @@ In addition to what’s in Anaconda, this lecture will need the following librar
 
 ```{code-cell} ipython3
 :tags: [hide-output]
-!pip install --upgrade quantecon
+!pip install quantecon
 ```
 
 ## Overview
@@ -47,6 +47,8 @@ Among the things that we'll learn are
 * How to use a Kullback-Leibler divergence to quantify the difference between two probability distributions with the same support 
 * How during World War II the United States Navy devised a decision rule for doing quality control on lots of ammunition, a topic that sets the stage for {doc}`this lecture <wald_friedman>`
 * A peculiar property of likelihood ratio processes
+
+The Kullback-Leibler divergence that appears here measures distances between probability distributions, and {doc}`information_projections` uses those distances to define projections of one model onto another, a construction that {doc}`turbulence_inference` and {doc}`ramsey_projection` apply to structural economic models.
 
 
 
@@ -716,8 +718,8 @@ when $h$ governs the data.
 
 A key tool here is called **Kullback–Leibler divergence** we studied in {doc}`divergence_measures`.
 
-In our application, we want to measure how much $f$ or $g$
-diverges from $h$
+In our application, we want to measure how much $h$
+diverges from $f$ or from $g$
 
 Two Kullback–Leibler divergences pertinent for us are $K_f$
 and $K_g$ defined as
