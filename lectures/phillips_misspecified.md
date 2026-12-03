@@ -259,6 +259,8 @@ A(c, \sigma_\epsilon^2) = \frac{1}{N}\sum_{j=0}^{N-1}
 
 where $\omega_j = \frac{2\pi j}{N}$ and $G(\omega, c) = |g(e^{i\omega})|^2 \sigma_\epsilon^2$ is the spectral density of the perceived model.
 
+{doc}`approximation_errors` derives this criterion: it is twice the KL divergence rate of the true process from the perceived model, plus a term that does not depend on $(c, \sigma_\epsilon^2)$.
+
 The term $\frac{\nu^2}{G(0)} = \frac{\nu^2 (1 - \rho)^2}{c^2 \sigma_\epsilon^2}$ charges the perceived model for the squared mean of its forecast errors; this is how the model is made to use its near-unit root to fit the mean.
 
 Concentrating out $\sigma_\epsilon^2$ sets it equal to the mean square forecast error
@@ -357,11 +359,38 @@ The fixed point $C = B(C)$ has several names in the later literature, each empha
 
 * It is a **restricted-perceptions equilibrium** ({cite:t}`EvansHonkapohja2001`, chapter 13): forecasts are optimal within a restricted class of models that excludes the truth.
 * For given $C$, the best estimate $c$ is a **pseudo-true value** in the sense of {cite:t}`White1982`, the parameter of a misspecified model that comes closest to the truth. Unlike in White's setting, here the truth itself depends on the agents' parameter, through $C$.
-* Up to constants, criterion {eq}`pm_criterion` is the frequency-domain (Whittle) form of the Kullback–Leibler divergence of the perceived model from the true process. So the fixed point is also a **Berk–Nash equilibrium** in the sense of {cite:t}`EspondaPouzo2016`, with the forecasting rule as the agents' action.
+* Criterion {eq}`pm_criterion` is twice the KL divergence rate of the true process from the perceived model, plus a constant ({doc}`approximation_errors`), so the best estimate $c$ is the m-projection of the true process onto the perceived models, in the sense of {doc}`information_projections`, and the fixed point is also a **Berk–Nash equilibrium** in the sense of {cite:t}`EspondaPouzo2016`, with the forecasting rule as the agents' action.
 
 {doc}`learning_approximation` computes the same kind of object, which it calls an approximate equilibrium, for a saving rule restricted to a polynomial family.
 
 There the agents' fit is a least squares projection onto a basis; here it is a nonlinear fit of an ARMA model across the whole spectrum.
+
+The two parts of the fit differ geometrically.
+
+For a fixed $c$, the perceived models with different $\sigma_\epsilon^2$ form an exponential family with natural parameter $1/\sigma_\epsilon^2$.
+
+So {eq}`pm_sigma2` is a moment-matching condition, and the Pythagorean identity {eq}`ip_pythagoras_m` holds along $\sigma_\epsilon^2$: the divergence rate of the true process from any model in that family equals its divergence rate from the fitted model plus the divergence rate of the fitted model from the other one.
+
+The perceived models with different $c$ form a curved family, so the identity fails along $c$, and the choice of $c$ is a nonlinear fit.
+
+```{code-cell} ipython3
+def kl_rate(F, ν, G):
+    "KL divergence rate of a process (mean ν, spectrum F) from a mean-zero model with spectrum G."
+    r = F / G
+    return 0.5 * (np.mean(r - 1 - np.log(r)) + ν**2 / G[0])
+
+G_fit = bray.approx_spectrum(c_star, σ_bar**2)
+D_fit = kl_rate(F_star, bray.ν, G_fit)
+
+print(f"{'model':>11s} {'D(true ‖ model)':>16s} {'D(true ‖ fit) + D(fit ‖ model)':>32s}")
+for label, c, s2 in [("σ² halved", c_star, σ_bar**2 / 2), ("σ² doubled", c_star, 2 * σ_bar**2),
+                     ("c halved", c_star / 2, σ_bar**2), ("c doubled", 2 * c_star, σ_bar**2)]:
+    G = bray.approx_spectrum(c, s2)
+    print(f"{label:>11s} {kl_rate(F_star, bray.ν, G):16.5f} "
+          f"{D_fit + kl_rate(G_fit, 0.0, G):32.5f}")
+```
+
+The two columns agree when only $\sigma_\epsilon^2$ moves and disagree when $c$ moves.
 
 Because $B$ works like a best-response map, we can ask whether agents who nudge their gain toward the best estimate would find the equilibrium.
 
@@ -386,6 +415,8 @@ With enough data, appropriate statistical tests would eventually tell agents how
 {cite:t}`Kreps1998` argues that sensible agents would eventually abandon a misspecified model that the data reject; {ref}`pmis_ex3` estimates how much data that would take here.
 
 The answer lies in how far apart the true and approximating spectral densities are, which we now study.
+
+{doc}`specification_tests` describes tests that need no specified alternative: each compares two projections of the data, and it has power only against misspecifications that move those projections apart.
 
 ## Comparing the true and forecasting models
 
@@ -666,7 +697,7 @@ For Gaussian processes, the expected log-likelihood ratio per observation of the
 :class: dropdown
 ```
 
-The Kullback–Leibler divergence rate of a mean-zero Gaussian model with spectral density $G$ from a Gaussian process with mean $\nu$ and spectral density $F$ is
+The Kullback–Leibler divergence rate {eq}`ae_kl_rate_vector` of a Gaussian process with mean $\nu$ and spectral density $F$ from a mean-zero Gaussian model with spectral density $G$ is
 
 $$
 \frac{1}{2}\left\{ \frac{1}{N}\sum_j \left[\frac{F(\omega_j)}{G(\omega_j)} - 1 - \log\frac{F(\omega_j)}{G(\omega_j)}\right] + \frac{\nu^2}{G(0)} \right\} .
@@ -698,9 +729,17 @@ e_model = lfilter([1, -bray.ρ], [1, -(1 - c_star)], p)
 llr = (-np.log(σ_true) - e_true**2 / (2 * σ_true**2)) \
     - (-np.log(σ_bar) - e_model**2 / (2 * σ_bar**2))
 print(f"simulated mean log-likelihood ratio = {llr[burn:].mean():.4f}")
+
+mean_term = 0.5 * bray.ν**2 / G_fit[0]
+total = kl_rate(F_star, bray.ν, G_fit)
+print(f"mean term {mean_term:.4f} of {total:.4f} nats ({mean_term / total:.0%})")
 ```
 
 The divergence is about $0.015$ nats per observation, so it takes roughly two hundred observations before the data favor the true model by a likelihood ratio of about 20, and that is for a statistician who already knows which alternative to test.
+
+The mean term $\nu^2/(2G(0))$ accounts for 45% of the rate.
+
+Almost half of what separates the true process from the perceived model comes from the model's use of second moments to fit a first moment.
 
 ```{solution-end}
 ```
