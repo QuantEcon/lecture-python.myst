@@ -40,9 +40,20 @@ jobs:
       - name: Install JAX and Numpyro
         shell: bash -l {0}
         run: |
-          pip install -U "jax[cuda13]"
+          # Pinned to the lecture baseline, QuantEcon/lectures' _base/environment-update.yml.
+          pip install "jax[cuda13]==0.12.1"
           pip install numpyro
           python scripts/test-jax-install.py
+      - name: Build matplotlib's font cache
+        shell: bash -l {0}
+        run: |
+          # On a freshly launched runner the first matplotlib import scans the
+          # system fonts from a cold disk, which can take over 5 s, and
+          # matplotlib then prints "Matplotlib is building the font cache; this
+          # may take a moment." into the output of the first notebook that
+          # imports it. Build the cache here, so no page depends on that timing:
+          # the font manager builds it on import, with no backend involved.
+          python -c "import matplotlib.font_manager"
       - name: Check nvidia drivers
         shell: bash -l {0}
         run: |
@@ -55,12 +66,20 @@ jobs:
         run: pip list
       # Download Build Cache from cache.yml
       - name: Download "build" folder (cache)
-        uses: dawidd6/action-download-artifact@v24
+        uses: dawidd6/action-download-artifact@v28
         with:
           workflow: cache.yml
           branch: main
           name: build-cache
           path: _build
+      # The cache is extracted after the checkout, so its HTML files carry a newer
+      # mtime than every source file and Sphinx's HTML builder sees nothing to
+      # rewrite ("no targets are out of date"). Drop the cached HTML and the pickled
+      # environment so the HTML build renders every page from the current sources.
+      # Executed notebook outputs live in _build/.jupyter_cache and are kept.
+      - name: Clear cached HTML and stale Sphinx environment
+        shell: bash -l {0}
+        run: rm -rf _build/html _build/.doctrees
       # Build Assets (Download Notebooks, PDF via LaTeX)
       - name: Build PDF from LaTeX
         shell: bash -l {0}
@@ -113,7 +132,8 @@ jobs:
         uses: quantecon/actions/publish-gh-pages@v0
         with:
           build-dir: _build/html
-          cname: python.quantecon.org
+          # Custom domain (python.quantecon.org): set in Settings → Pages. The Actions Pages
+          # deploy ignores a CNAME file, so publish-gh-pages' cname input has no effect.
           create-release-assets: 'true'
           asset-name: 'lecture-python-html'
           github-token: ${{ secrets.GITHUB_TOKEN }}

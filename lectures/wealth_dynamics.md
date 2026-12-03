@@ -24,7 +24,7 @@ kernelspec:
 ```
 
 ```{seealso}
-A version of this lecture using [JAX](https://github.com/jax-ml/jax) is {doc}`available here <jax:wealth_dynamics>`
+A version of this lecture using [JAX](https://github.com/jax-ml/jax) is {doc}`available here <jax:wealth_dynamics_jax>`
 ```
 
 In addition to what's in Anaconda, this lecture will need the following libraries:
@@ -150,6 +150,10 @@ plt.show()
 You can see that, as the tail parameter of the Pareto distribution increases, inequality decreases.
 
 This is to be expected, because a higher tail index implies less weight in the tail of the Pareto distribution.
+
+Lorenz curves and Pareto distributions also appear in production theory.
+
+In {doc}`houthakker_aggregation`, the labor an industry needs to produce a given output traces out an unnormalized Lorenz curve of its plants' labor requirements, and a Pareto distribution of productivities across plants gives a Cobb–Douglas aggregate production function.
 
 ### The Gini Coefficient
 
