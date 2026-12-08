@@ -163,7 +163,7 @@ The lower limit prohibits short sales.
 
 The upper limit bounds leverage and helps to ensure that a risk-neutral investor's problem has a maximum.
 
-Beliefs that put positive probability on price growth above $\delta^{-1}$ would give infinite expected utility, so Adam and Marcet assume that $E_t^{\mathbb{P}^i}(P_{t+1} + D_{t+1})$ is finite and that a maximum exists.
+Beliefs that put positive probability on price growth that persists above $\delta^{-1}$ would give infinite expected utility, so Adam and Marcet assume that $E_t^{\mathbb{P}^i}(P_{t+1} + D_{t+1})$ is finite and that a maximum exists.
 
 Their Appendix A.1 guarantees a maximum by bounding the utility function; first-order conditions under the bounded utility function approach those under linear utility as the bound rises.
 
@@ -397,7 +397,7 @@ The price beliefs that result must also be objectively correct, so the investor 
 
 Under Assumptions 1–3, an IREE is a Bayesian REE.
 
-{cite:t}`BrayKreps1987` had conjectured that Bayesian REE models require investors to know a great deal about the market; Assumption 3 says how much they must know.
+{cite:t}`BrayKreps1987` argued that it was unclear how much investors must know about the market for a Bayesian REE to emerge; Assumption 3 says how much they must know.
 
 ### The representative investor
 
@@ -448,7 +448,9 @@ The investors' perceived model contains the Harrison–Kreps equilibrium, a cons
 
 They do not know which price goes with which state.
 
-Constant-gain updating {eq}`am_hk_learn_update` is the Kalman filter, with the prior variance set at its steady-state value, for an investor who believes that the price in each state equals a state-specific mean plus noise, and that this mean drifts as a random walk with one step at each visit to the state.
+Constant-gain updating {eq}`am_hk_learn_update` is the steady-state Kalman filter for an investor who believes that the price in each state equals a state-specific mean plus noise.
+
+The investor also believes that this mean drifts as a random walk, taking one step at each visit to the state.
 
 Investors price at $t$ with forecasts formed before observing $P_t$; with this one-period information lag, which Adam, Marcet, and Nicolini also adopt, the economy is an IREE.
 
@@ -461,6 +463,12 @@ Below, type 1 starts with the forecast that the price will be 3 in both states, 
 Harrison and Kreps do not specify an objective transition matrix; we draw states from the average of $Q_1$ and $Q_2$.
 
 ```{code-cell} ipython3
+---
+mystnb:
+  figure:
+    caption: Harrison–Kreps prices under learning
+    name: fig-am-hk-learning
+---
 def hk_learning(q_1, q_2, g, T=400, seed=0):
     "Simulate the Harrison-Kreps economy with price forecasts q_1, q_2."
     rng = np.random.default_rng(seed)
@@ -481,12 +489,12 @@ def hk_learning(q_1, q_2, g, T=400, seed=0):
 states, prices, marg, q_path = hk_learning([3.0, 3.0], [0.5, 0.5], g=0.1)
 
 fig, axes = plt.subplots(2, 1, figsize=(10, 6), sharex=True)
-axes[0].plot(prices, lw=1, label='price $P_t$')
+axes[0].plot(prices, lw=2, label='price $P_t$')
 axes[0].plot(p_bar[states], 'k--', lw=1, label=r'$\bar p(s_t)$')
 axes[0].set_ylabel('price')
 axes[0].legend()
 for i, name in enumerate(['1', '2']):
-    axes[1].plot(q_path[:, i, 1], lw=1.5, label=f'$q_{name}(1)$')
+    axes[1].plot(q_path[:, i, 1], lw=2, label=f'$q_{name}(1)$')
 axes[1].axhline(p_bar[1], color='k', ls='--', lw=1, label=r'$\bar p(1)$')
 axes[1].set_ylabel('forecast of price in state 1')
 axes[1].set_xlabel('period')
@@ -724,17 +732,23 @@ print(f"REE price-dividend ratio: {PD_RE:.1f}")
 We first start beliefs below the REE value and let investors use the decreasing gain {eq}`am_ols` with $\nu_0 = 100$.
 
 ```{code-cell} ipython3
+---
+mystnb:
+  figure:
+    caption: Decreasing-gain learning from low beliefs
+    name: fig-am-decreasing-gain
+---
 T_long = 20_000
 β_dg, P_dg, D_dg = simulate(T_long, ν_0=100, β_0=1.003, seed=1)
 
 fig, axes = plt.subplots(1, 2, figsize=(11, 4))
-axes[0].plot(β_dg, lw=1)
+axes[0].plot(β_dg, lw=2)
 axes[0].axhline(β_D, color='k', ls='--', lw=1, label=r'$\beta^D$')
 axes[0].set_xscale('log')
 axes[0].set_xlabel('quarter')
 axes[0].set_ylabel(r'$\beta_t$')
 axes[0].legend()
-axes[1].plot(P_dg / D_dg, lw=1)
+axes[1].plot(P_dg / D_dg, lw=2)
 axes[1].axhline(PD_RE, color='k', ls='--', lw=1, label='REE')
 axes[1].set_xscale('log')
 axes[1].set_xlabel('quarter')
@@ -748,7 +762,7 @@ Within six quarters $\beta_t$ rises above $\beta^D$, and at quarter 10 it enters
 
 It falls below $\beta^D$ at quarter 15.
 
-It stays below $\beta^D$ for the rest of the run: near quarter 50, $\beta_t$ is about 0.997 and the price-dividend ratio about 66, and only after about 500 quarters is the ratio back near 100.
+It then stays below $\beta^D$ for more than 3,000 quarters: near quarter 50, $\beta_t$ is about 0.997 and the price-dividend ratio about 66, and only after about 500 quarters is the ratio back near 100.
 
 As $t$ grows, $\beta_t$ approaches the sample mean of dividend growth, so after 20,000 quarters $\beta_t$ still differs from $\beta^D$ by the sampling error in mean dividend growth; in this run that error leaves the price-dividend ratio about 4 percent below its REE value.
 
@@ -757,15 +771,21 @@ As $t$ grows, $\beta_t$ approaches the sample mean of dividend growth, so after 
 Next we set a constant gain $g = 0.0073$, the value that {cite:t}`AdamMarcetNicolini2016` estimate in their model with risk-averse investors.
 
 ```{code-cell} ipython3
+---
+mystnb:
+  figure:
+    caption: Constant-gain beliefs and price-dividend ratio
+    name: fig-am-constant-gain
+---
 T = 2_000
 β_cg, P_cg, D_cg = simulate(T, g=0.0073, seed=2)
 
 fig, axes = plt.subplots(2, 1, figsize=(10, 6), sharex=True)
-axes[0].plot(β_cg, lw=1)
+axes[0].plot(β_cg, lw=2)
 axes[0].axhline(β_D, color='k', ls='--', lw=1, label=r'$\beta^D$')
 axes[0].set_ylabel(r'$\beta_t$')
 axes[0].legend()
-axes[1].plot(P_cg / D_cg, lw=1, label='learning')
+axes[1].plot(P_cg / D_cg, lw=2, label='learning')
 axes[1].axhline(PD_RE, color='k', ls='--', lw=1, label='REE')
 axes[1].set_ylabel('price-dividend ratio')
 axes[1].set_xlabel('quarter')
@@ -884,17 +904,23 @@ With $\nu_0 = 100$, the gain exceeds $g^*$ until $t = 25$, and the REE is locall
 The next cell plots deterministic paths ($\sigma = 0$) that start slightly above the REE, for one gain below $g^*$ and one above it, together with $(\beta_{t-1}, \beta_t)$ phase diagrams.
 
 ```{code-cell} ipython3
+---
+mystnb:
+  figure:
+    caption: Belief paths below and above $g^*$
+    name: fig-am-stability
+---
 fig, axes = plt.subplots(2, 2, figsize=(11, 8))
 for col, (g_det, T_det) in enumerate([(0.0073, 400), (0.009, 3_000)]):
     β_path = simulate(T_det, g=g_det, β_0=β_D + 0.0005, σ=0.0)[0]
-    axes[0, col].plot(β_path, lw=1)
+    axes[0, col].plot(β_path, lw=2)
     axes[0, col].axhline(β_D, color='k', ls='--', lw=1, label=r'$\beta^D$')
     axes[0, col].axhline(β_L, color='r', ls=':', lw=1, label=r'$\beta^L$')
     axes[0, col].set_title(rf'$g = {g_det}$, $g \bar v = {g_det * v_bar:.2f}$')
     axes[0, col].set_xlabel('quarter')
     axes[0, col].set_ylabel(r'$\beta_t$')
     axes[0, col].legend(loc='upper center', bbox_to_anchor=(0.5, -0.15), ncol=2)
-    axes[1, col].plot(β_path[:-1], β_path[1:], lw=0.8)
+    axes[1, col].plot(β_path[:-1], β_path[1:], lw=2)
     axes[1, col].plot(β_D, β_D, 'ko', label='REE')
     axes[1, col].set_xlabel(r'$\beta_{t-1}$')
     axes[1, col].set_ylabel(r'$\beta_t$')
@@ -979,7 +1005,7 @@ $$
 
 which diverges as $k \to \infty$.
 
-For $t > 0$, the likelihood rescales $f^k$, and the same argument applies when the likelihood, as a function of $a$, is continuous and positive on $[0, \delta^{-1}]$, so that it is bounded above and bounded away from zero on $[B, \delta^{-1}]$.
+For $t > 0$, the likelihood rescales $f^k$, and the same argument applies when the likelihood, as a function of $a$, is bounded above on $(0, \delta^{-1}]$ and bounded away from zero on $[B, \delta^{-1}]$.
 
 ```{note}
 The proof in Appendix A.3 of {cite:t}`AdamMarcet2011` uses a different sequence: density $1/k$ on $(B, B^k]$ with $B^k = \delta^{-1}(1 - 1/k)$.
@@ -1165,6 +1191,12 @@ Substituting {eq}`am_amb_returns` into {eq}`am_amb_pd` gives an equation in $P_t
 The next cell solves this equation for the price-dividend ratio at each $\mu_t$, using the parameters of {cite:t}`AdamMarcetBeutel2017`: $\rho = 22$, $\gamma = 2.03$, $\delta = 0.99514$, and $\beta^D = 1.0048$.
 
 ```{code-cell} ipython3
+---
+mystnb:
+  figure:
+    caption: Price-dividend ratio and expected capital gains
+    name: fig-am-amb-pd
+---
 def amb_rhs(x, m, ρ=22, γ=2.03, δ=0.99514, β_D=1.0048, J=20_000):
     "Right side of the AMB price-dividend equation at PD ratio x and belief m."
     i = np.arange(1, J + 1)
@@ -1185,7 +1217,7 @@ PD_pf = β_D_amb / (R_pf - β_D_amb)
 m_grid = np.linspace(0.97, 1.05, 81)
 pd_grid = np.array([amb_pd(m) for m in m_grid])
 
-fig, ax = plt.subplots(figsize=(8, 4.5))
+fig, ax = plt.subplots()
 ax.plot(m_grid - 1, pd_grid, lw=2, label='price-dividend ratio')
 ax.axhline(PD_pf, color='k', ls='--', lw=1, label='perfect foresight')
 ax.axvline(β_D_amb - 1, color='k', ls=':', lw=1, label=r'$\beta^D - 1$')
@@ -1197,7 +1229,7 @@ plt.show()
 print(f"perfect foresight PD ratio: {PD_pf:.1f}")
 ```
 
-At $\mu_t = \beta^D$ the equation returns the perfect foresight price-dividend ratio, about 101.
+At $\mu_t = \beta^D$ the equation returns the perfect foresight price-dividend ratio, about 101.5.
 
 Below $\beta^D$ the price-dividend ratio rises with $\mu_t$.
 
@@ -1379,12 +1411,12 @@ At gains near and above $g^*$ it lies below, because busts leave $\beta_t$ below
 β_big, P_big, D_big = simulate(3_000, g=0.012, seed=0)
 
 fig, axes = plt.subplots(2, 1, figsize=(10, 6), sharex=True)
-axes[0].plot(β_big, lw=1)
+axes[0].plot(β_big, lw=2)
 axes[0].axhline(β_L, color='r', ls=':', lw=1, label=r'$\beta^L$')
 axes[0].axhline(β_U, color='r', ls='--', lw=1, label=r'$\beta^U$')
 axes[0].set_ylabel(r'$\beta_t$')
 axes[0].legend()
-axes[1].plot(P_big / D_big, lw=1)
+axes[1].plot(P_big / D_big, lw=2)
 axes[1].axhline(250, color='r', ls=':', lw=1)
 axes[1].set_ylabel('price-dividend ratio')
 axes[1].set_xlabel('quarter')
@@ -1429,7 +1461,7 @@ This $R$ is the return that satisfies the Euler equation $\delta (\beta^D)^{-\ga
 *Part 2.*
 
 ```{code-cell} ipython3
-fig, ax = plt.subplots(figsize=(8, 4.5))
+fig, ax = plt.subplots()
 for ρ in [0, 5, 22]:
     pd_ρ = np.array([amb_pd(m, ρ=ρ) for m in m_grid])
     ax.plot(m_grid - 1, pd_ρ, lw=2, label=rf'$\rho = {ρ}$')
@@ -1459,7 +1491,7 @@ The terminal term equals $P_t \prod_{i=1}^J (1 + E_t D_{t+i}/E_t P_{t+i})^{-1}$.
 
 Just above $\beta^D$ the dividend yields $E_t D_{t+i}/E_t P_{t+i}$ decline slowly, so the terminal term is still close to zero and the curves stay close together.
 
-All three fall just above $\beta^D$, because each has zero slope and a local maximum there, as we show in the section on expected capital gains.
+All three have zero slope at $\beta^D$, as shown in the section on expected capital gains, and each computed curve has a local maximum there, so all three fall just above $\beta^D$.
 
 With $\rho = 0$, investors' wealth is stock wealth, the wealth effect dominates, and the price-dividend ratio keeps falling as $\mu_t$ rises above $\beta^D$.
 
