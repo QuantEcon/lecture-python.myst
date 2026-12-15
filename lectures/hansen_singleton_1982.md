@@ -511,7 +511,7 @@ def two_step_gmm(data, n_lags, ma_order=0, horizon=1, start_params=None):
     j_stat = float(n_obs * (g2 @ w_opt2 @ g2))
     df = instruments.shape[1] - len(params2)
     j_prob = float(stats.chi2.cdf(j_stat, df=df)) if df > 0 else np.nan
-    p_value = float(1.0 - j_prob) if df > 0 else np.nan
+    p_value = float(stats.chi2.sf(j_stat, df=df)) if df > 0 else np.nan
 
     # Asymptotic covariance under optimal weighting: (D' S^{-1} D)^{-1} / T.
     grad_err = euler_error_grad_horizon(params2, exog, horizon=horizon)
