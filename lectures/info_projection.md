@@ -29,7 +29,7 @@ kernelspec:
 
 ## Overview
 
-This lecture presents the analysis in {cite}`sargent1976econometric`, which examines the statistical properties of competing estimators of Cagan's portfolio-balance equation {cite}`Cagan` during hyperinflations.
+This lecture presents the analysis in {cite:t}`sargent1976econometric`, which examines the statistical properties of competing estimators of Cagan's portfolio-balance equation {cite}`Cagan` during hyperinflations.
 
 The topic involves three estimators:
 
@@ -66,7 +66,7 @@ import matplotlib.pyplot as plt
 
 For background on the Cagan model, see the introductory lectures {doc}`intro:cagan_ree` and {doc}`intro:cagan_adaptive`.
 
-Cagan's {cite}`Cagan` model of portfolio balance during hyperinflation has two equations.
+Cagan's model of portfolio balance during hyperinflation {cite}`Cagan` has two equations.
 
 The first is a portfolio-balance equation:
 
@@ -307,23 +307,6 @@ $$
 
 Under the fundamental factorization, $|b| < 1$.
 
-The Wiener–Kolmogorov formula then gives
-
-$$
-\Theta(z) = \frac{1}{b_0^2(1+bz)} \left[\frac{r(-1)z^{-1} + r(0) + r(1)z}{1 + bz^{-1}}\right]_+
-$$
-
-where $[\cdot]_+$ means *ignore all negative powers of $z$*.
-
-We use the projection in two ways:
-
-1. Compute the unconstrained population regression of $x_t$ on current and past values of $M_t$, then convert it into the corresponding regression for $M_t - x_t$.
-2. Study the constrained regression in {eq}`eq:jacobs_constrained`, which minimizes a weighted approximation criterion.
-
-The non-stationarity of the money supply, whose spectrum is unbounded at $\omega = 0$, means that the approximation criterion is dominated by behavior near the zero frequency.
-
-This forces Jacobs' estimated stability parameter $\hat{\delta}$ to converge to 1 in population.
-
 Matching coefficients gives $b_0 b_1 = c(1)$ and $b_0^2 + b_1^2 = c(0)$, so $b$ solves
 
 $$
@@ -351,6 +334,14 @@ def spectral_factor(c0, c1):
     return np.sqrt(abs(b0_sq)), b
 ```
 
+The Wiener–Kolmogorov formula then gives
+
+$$
+\Theta(z) = \frac{1}{b_0^2(1+bz)} \left[\frac{r(-1)z^{-1} + r(0) + r(1)z}{1 + bz^{-1}}\right]_+
+$$
+
+where $[\cdot]_+$ means *ignore all negative powers of $z$*.
+
 Since $|b| < 1$, we can expand
 
 $$
@@ -358,6 +349,7 @@ $$
 $$
 
 and ignore all negative powers of $z$.
+
 The $r(-1)z^{-1}$ term therefore drops out, leaving
 
 $$
@@ -383,6 +375,15 @@ def wiener_kolmogorov_projection(c0, c1, r0, r1):
 
     return A, B, b0, b
 ```
+
+We use the projection in two ways:
+
+1. Compute the unconstrained population regression of $x_t$ on current and past values of $M_t$, then convert it into the corresponding regression for $M_t - x_t$.
+2. Study the constrained regression in {eq}`eq:jacobs_constrained`, which minimizes a weighted approximation criterion.
+
+The non-stationarity of the money supply, whose spectrum is unbounded at $\omega = 0$, means that the approximation criterion is dominated by behavior near the zero frequency.
+
+This forces Jacobs' estimated stability parameter $\hat{\delta}$ to converge to 1 in population.
 
 To study Jacobs' regression, we need the projection of $M_t - x_t$ on current and past values of $M_t$.
 
@@ -529,7 +530,7 @@ The approximation criterion is therefore extremely sensitive to fit at $\omega =
 ---
 mystnb:
   figure:
-    caption: Spectrum or money creation rate
+    caption: Spectrum of log money supply
     name: fig-spectral-density-money
 ---
 def spectral_density_M(c0, c1, ω):
@@ -564,9 +565,15 @@ $$
 \delta_{\text{true}} = \frac{\lambda + \alpha(1-\lambda)}{1 + \alpha(1-\lambda)}.
 $$
 
-The figure below contrasts the true $\delta$ with Jacobs' population value $y_1 = 1$
+The figure below contrasts the true $\delta$ with Jacobs' population value $y_1 = 1$.
 
 ```{code-cell} ipython3
+---
+mystnb:
+  figure:
+    caption: True and Jacobs' stability parameters
+    name: fig-delta-true-vs-jacobs
+---
 λ_vals = [0.3, 0.5, 0.7]
 
 fig, ax = plt.subplots()
@@ -592,7 +599,7 @@ The gap widens as $\alpha$ moves toward the boundary $\lambda + \alpha(1-\lambda
 
 ## Jacobs' hyperinflation estimates
 
-The table below reproduces the estimates from {cite}`jacobs1975difficulty` as reported in {cite:t}`sargent1976econometric`.
+The table below reproduces the estimates from {cite:t}`jacobs1975difficulty` as reported in {cite:t}`sargent1976econometric`.
 
 | Country   | $k$ (Jacobs) | $\hat{\delta}$ |
 |-----------|:-----------:|:-------------------:|
@@ -855,7 +862,7 @@ def jacobs_population_params_ex2(α, λ, σ_η2=1.0, σ_ε2=0.5, σ_εη=0.0):
     return y0, y1, h0, h1, h2, δ_true
 ```
 
-The following figure shows the bias of Jacobs' population stability parameter $y_1$ relative to the true value $\delta_{\text{true}}$
+The following figure shows the bias of Jacobs' population stability parameter $y_1$ relative to the true value $\delta_{\text{true}}$.
 
 ```{code-cell} ipython3
 λ_vals = [0.3, 0.5, 0.7]
@@ -1018,7 +1025,9 @@ E[e_t^2] = \frac{1}{2\pi} \int_{-\pi}^{\pi}
   S_m(\omega)\, d\omega
 $$
 
-which (up to the constant $\frac{1}{2\pi}$) is equation {eq}`eq:approx_criterion`. Since OLS minimizes $E[e_t^2]$, the minimizing $(y_0, y_1)$ also minimizes the integral in {eq}`eq:approx_criterion`. $\blacksquare$
+which (up to the constant $\frac{1}{2\pi}$) is equation {eq}`eq:approx_criterion`.
+
+Since OLS minimizes $E[e_t^2]$, the minimizing $(y_0, y_1)$ also minimizes the integral in {eq}`eq:approx_criterion`. $\blacksquare$
 
 ```{solution-end}
 ```
