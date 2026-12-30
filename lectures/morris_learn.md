@@ -293,7 +293,7 @@ $$
 or equivalently:
 
 $$
-p(s,t,r) = \mu^*(s,t) + \frac{r}{1+r} 
+p(s,t,r) = \mu^*(s,t) + \frac{1}{1+r} 
 \Bigl[ \mu^*(s,t) p(s+1,t+1,r) + (1 - \mu^*(s,t)) p(s,t+1,r) - \mu^*(s,t) \Bigr]
 $$
 
