@@ -79,7 +79,7 @@ The theories have different implications for a firm that takes the wage and the 
 |:---|:---|:---|
 | marginal cost | rises smoothly with output | flat up to capacity |
 | elasticity of output with respect to man-hours | labor's share | one |
-| real wage when man-hours rise | falls | falls |
+| real wage when man-hours rise | falls | constant below capacity, falls at capacity |
 | capital | always fully used | earns a return only when $y = 1$ |
 
 Lucas estimated Cobb–Douglas functions with exponential trends six times, with U.S. data for various spans between 1891 and 1965.
@@ -240,7 +240,7 @@ The next figure plots this example.
 ---
 mystnb:
   figure:
-    caption: Fixed proportions with a power premium schedule
+    caption: Fixed proportions, power premium schedule
     name: fig-co-fixed
 ---
 η = 0.5
