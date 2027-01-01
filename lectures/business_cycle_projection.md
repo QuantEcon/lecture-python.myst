@@ -249,7 +249,7 @@ The figure plots responses of both kinds of employment to a technology shock of 
 ---
 mystnb:
   figure:
-    caption: Responses of employment to a technology shock
+    caption: Employment responses to a technology shock
     name: fig-bcp-irf
 ---
 def impulse_responses(e, H):
@@ -483,10 +483,10 @@ The figure plots the integrand of {eq}`bcp_limit` for three values of $d$.
 ---
 mystnb:
   figure:
-    caption: Divergence by frequency as measurement errors become small
+    caption: Divergence by frequency, small measurement errors
     name: fig-bcp-frequency
 ---
-fig, ax = plt.subplots(figsize=(8, 4.5))
+fig, ax = plt.subplots()
 for d, ls in ((0.0, "-"), (5.0, "--"), (30.0, ":")):
     resid = gls_residuals(a0, response(hs._replace(d=d)), V0).sum(axis=1)
     ax.plot(ω, 0.5 * hs.σ**2 * resid, ls=ls, lw=2, label=f"$d = {d:.0f}$")
@@ -566,7 +566,7 @@ An econometrician who omitted adjustment costs would wrongly conclude that emplo
 ---
 mystnb:
   figure:
-    caption: Projections onto models with adjustment cost $d$
+    caption: Projections by adjustment cost $d$
     name: fig-bcp-profile
 ---
 fig, axes = plt.subplots(1, 2, figsize=(10, 4))
@@ -970,7 +970,7 @@ resp_ser = var_responses(hs._replace(d=0.0, σ=σ_ser), v_ser, D=D_ser)
 ---
 mystnb:
   figure:
-    caption: Responses of measured employment to an innovation in measured output
+    caption: Measured employment after an output innovation
     name: fig-bcp-var
 ---
 fig, axes = plt.subplots(1, 2, figsize=(10, 4), sharey=True)
