@@ -484,7 +484,9 @@ By using the $\epsilon$-greedy method and also by increasing the number of episo
 
 We implement this pseudo code  in a Python class.
 
-For simplicity and convenience, we let `s` represent the state index between $0$ and $n=50$ and $w_s=w[s]$.
+The state index `s` runs from $0$ to $n$ inclusive, with $n=10$ in the first example and $n=30$ in the second.
+
+Each row `s` of the Q-table corresponds to the wage $w_s$ stored in `w[s]`.
 
 The first column of the Q-table represents the value associated with rejecting the wage and the second represents accepting the wage.
 
